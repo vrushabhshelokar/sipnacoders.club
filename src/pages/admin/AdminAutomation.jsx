@@ -8,6 +8,8 @@ function buildActions(banner) {
   list.push(
     { group: 'Registration', id: 'vr-on', label: 'Open Vibe-A-Thon registration', patch: { vibeRegistration: true } },
     { group: 'Registration', id: 'vr-off', label: 'Close Vibe-A-Thon registration', patch: { vibeRegistration: false } },
+    { group: 'Whole event', id: 'ev-show', label: 'Show the Vibe-A-Thon on the site', patch: { upcomingShow: true } },
+    { group: 'Whole event', id: 'ev-hide', label: 'Hide the Vibe-A-Thon completely (popup, menu number, page and Register form)', patch: { upcomingShow: false } },
     { group: 'Popups', id: 'vp-on', label: 'Turn the Vibe-A-Thon popup on', patch: { vibePopup: true } },
     { group: 'Popups', id: 'vp-off', label: 'Turn the Vibe-A-Thon popup off', patch: { vibePopup: false } },
     { group: 'Round 2', id: 'r2-show', label: 'Show the Round 2 details', patch: { round2Details: true } },

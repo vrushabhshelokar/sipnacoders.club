@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { DotLottieReact, setWasmUrl } from '@lottiefiles/dotlottie-react';
 import { Reveal } from '../site/ui';
 import { useSwitch } from '../site/liveSettings';
+import { isTeaserLive } from '../site/teaserCore';
 import { usePosters, POSTERS } from '../site/posters';
 import RegistrationClosed from '../site/RegistrationClosed';
 import formAnimation from '../assets/form.lottie';
@@ -18,7 +19,9 @@ setWasmUrl(wasmUrl);
 const Anim = ({ on, src }) => (on ? <DotLottieReact src={src} autoplay loop /> : null);
 
 export default function Register() {
-  const open = useSwitch('vibeRegistration', true);   // dashboard -> Site controls
+  const regOpen = useSwitch('vibeRegistration', true);   // dashboard -> Site controls
+  const shown = isTeaserLive();                          // master switch (Upcoming event tab -> Show Vibe-A-Thon): off = the event is hidden everywhere
+  const open = regOpen && shown;
   const poster = usePosters()[0] || POSTERS[0];       // the same Vibe-A-Thon poster as the popup and the Upcoming card (src/assets/upcoming/)
   const [formReady, setFormReady] = useState(false);   // true when the form has appeared
   const [slow, setSlow] = useState(false);              // true when it is taking long
@@ -45,7 +48,7 @@ export default function Register() {
     document.body.appendChild(s);
   }, [open]);
 
-  if (!open) return <RegistrationClosed />;
+  if (!open) return <RegistrationClosed hidden={!shown} />;
 
   return (
     <>

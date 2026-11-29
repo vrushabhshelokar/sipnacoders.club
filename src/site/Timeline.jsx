@@ -10,6 +10,8 @@ import { Icon } from './Icons';
 import { Reveal } from './ui';
 import { Lightbox, usePast } from './events';
 import { usePastEvents } from './siteLive';
+import { useSwitch } from './liveSettings';
+import { SHOW_UPCOMING } from './upcomingConfig';
 import { normCat, catColor, dateFromText } from './time';
 import './TimelineSoon.css';
 
@@ -27,10 +29,17 @@ const SOON_COLOR = '#c792ea';
 
 // events you announced (they have a title) but that have no photos yet
 const hasImages = (e) => !!(e.images && e.images.length);
+// the Vibe-A-Thon entry (kept in the list so its photos can be added later). While the event is hidden from the site
+// (dashboard -> Upcoming event -> Show the event on the site = Hidden) its "Coming up" box is hidden too.
+const isVibeEntry = (e) => /vibe-?a-?thon/i.test(`${e.title || ''} ${e.key || ''} ${e.id || ''}`);
 
 export default function Timeline() {
   const allPast = usePastEvents();
-  const soonEvents = useMemo(() => allPast.filter((e) => e.title && String(e.title).trim() && !hasImages(e)), [allPast]);
+  const eventShown = !!useSwitch('upcomingShow', SHOW_UPCOMING);
+  const soonEvents = useMemo(
+    () => allPast.filter((e) => e.title && String(e.title).trim() && !hasImages(e) && (eventShown || !isVibeEntry(e))),
+    [allPast, eventShown],
+  );
   const photos = usePast();                 // finished events that have photos, newest first
   const wrap = useRef(null);
   const [fill, setFill] = useState(0);

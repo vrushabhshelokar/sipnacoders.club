@@ -193,7 +193,7 @@ export default function AdminUpcoming({ view, edit, overrides, changed }) {
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const themeWords = theme === 0 ? 'automatic design' : theme >= 1 && theme <= DESIGNS.length ? `design ${theme} (${cap(themeName(theme))})` : 'check the design number';
   const summary = {
-    which: [typeLabel, view.eventName ? view.eventName : 'no name yet', view.eventStart ? `starts ${stampWords(view.eventStart)}` : 'no start date', view.upcomingShow ? 'live' : 'switched off'].join(' \u00b7 '),
+    which: [typeLabel, view.eventName ? view.eventName : 'no name yet', view.eventStart ? `starts ${stampWords(view.eventStart)}` : 'no start date', view.upcomingShow ? 'live' : 'hidden from the site'].join(' \u00b7 '),
     details: `${filled} of ${boxKeys.length} boxes filled`,
     banner: banners.length ? plural(banners.length, 'picture') : 'none here: the pictures in the code folder are used, if any',
     points: points.length ? plural(points.length, 'point') : 'none: the block is not shown',
@@ -211,7 +211,9 @@ export default function AdminUpcoming({ view, edit, overrides, changed }) {
       </div>
 
       <Panel {...panel('which')} summary={summary.which} title="Which event is next?" badge={mark(['eventType', 'eventName', 'eventLink', 'eventStart', 'hideAfter', 'upcomingShow', 'vibePopup'])} sub="Choose the kind of event, give it a name and a date. The Upcoming page, the menu button and the popup all follow this.">
-        <div className="au-types" role="radiogroup" aria-label="Kind of event">
+        <SwitchLine id="upcomingShow" label="Show the event on the site" hint="Hidden: the whole event disappears. No popup, no menu number, no Home alert, no Register form, and the Upcoming page shows the quiet 'coming soon' panel. Nothing is deleted: switch it back to Live and everything returns." on="Live" off="Hidden" checked={!!view.upcomingShow} onChange={(v) => edit('upcomingShow', v)} />
+
+        <div className="au-types au-gap" role="radiogroup" aria-label="Kind of event">
           {TYPES.map(([id, label, text]) => (
             <button key={id} type="button" role="radio" aria-checked={type === id} className={`au-type ${type === id ? 'is-on' : ''}`} onClick={() => edit('eventType', id)}>
               <b>{label}</b>
@@ -243,7 +245,6 @@ export default function AdminUpcoming({ view, edit, overrides, changed }) {
           </div>
         </div>
 
-        <SwitchLine id="upcomingShow" label="Upcoming card, menu number and popup" hint="Off: the Upcoming page shows the quiet 'coming soon' panel and no popup comes." on="Live" off="Off" checked={!!view.upcomingShow} onChange={(v) => edit('upcomingShow', v)} />
         <SwitchLine id="vibePopup" label="Popup for this event" hint="The announcement popup that takes visitors to the Vibe-A-Thon page." on="On" off="Off" checked={!!view.vibePopup} onChange={(v) => edit('vibePopup', v)} />
       </Panel>
 

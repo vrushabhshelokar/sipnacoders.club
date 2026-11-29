@@ -2,7 +2,8 @@
 //  UPCOMING EVENT CONTROL PANEL  -  the only file you edit for the popup and the Upcoming events card.
 //
 //  EVERY DAY YOU ONLY NEED THESE THREE LINES:
-//    1) SHOW_UPCOMING   true  = popup + Upcoming card are ON        false = both are OFF (no event right now)
+//    1) SHOW_UPCOMING   true  = popup + Upcoming card + Register page are ON     false = the whole event is hidden (no event right now)
+//                       (the dashboard has the same button: Upcoming event tab -> Show the event on the site)
 //    2) EVENT_TYPE      'hackathon'  or  'workshop'  or  'online'
 //    3) SHOW_POPUP      true  = the popup shows                     false = no popup (the Upcoming events button,
 //                                                                          "1 upcoming event found" and the card all stay)
