@@ -210,8 +210,16 @@ export default function AdminUpcoming({ view, edit, overrides, changed }) {
         <button type="button" className="ad-link" onClick={() => setOpenSaved([])} disabled={open.length === 0}>Close all</button>
       </div>
 
-      <Panel {...panel('which')} summary={summary.which} title="Which event is next?" badge={mark(['eventType', 'eventName', 'eventLink', 'eventStart', 'hideAfter', 'upcomingShow', 'vibePopup'])} sub="Choose the kind of event, give it a name and a date. The Upcoming page, the menu button and the popup all follow this.">
+      <Panel {...panel('which')} summary={summary.which} title="Which event is next?" badge={mark(['eventType', 'eventName', 'eventLink', 'eventStart', 'hideAfter', 'upcomingShow', 'hiddenNote', 'vibePopup'])} sub="Choose the kind of event, give it a name and a date. The Upcoming page, the menu button and the popup all follow this.">
         <SwitchLine id="upcomingShow" label="Show the event on the site" hint="Hidden: the whole event disappears. No popup, no menu number, no Home alert, no Register form, and the Upcoming page shows the quiet 'coming soon' panel. Nothing is deleted: switch it back to Live and everything returns." on="Live" off="Hidden" checked={!!view.upcomingShow} onChange={(v) => edit('upcomingShow', v)} />
+
+        <div className="ad-fields au-gap">
+          <div className="ad-field ad-field-wide">
+            <label htmlFor="au-hidden">Red note while the event is hidden <span className="ac-count">{String(view.hiddenNote || '').length}/240</span></label>
+            <input id="au-hidden" type="text" maxLength={240} autoComplete="off" placeholder={C.HIDDEN_NOTE} value={view.hiddenNote || ''} onChange={(e) => edit('hiddenNote', e.target.value)} />
+            <span className="ad-field-hint">Shown in red on the Upcoming page and the Register page, only while the switch above is on Hidden. Empty: the usual sentence (the grey words in this box).</span>
+          </div>
+        </div>
 
         <div className="au-types au-gap" role="radiogroup" aria-label="Kind of event">
           {TYPES.map(([id, label, text]) => (

@@ -11,6 +11,7 @@
 //   logoUrl()        the small logo of the popup ('' = none)
 //   popupDelayMs()   how long after opening the site the popup may come
 //   popupDescLive()  one line of own words for the popup ('' = the usual words)
+//   hiddenNoteLive() the red note shown while the event is hidden
 import { liveValue } from './liveSettings';
 import * as C from './upcomingConfig';
 
@@ -74,6 +75,13 @@ export function logoUrl() {
 export function popupDelayMs() {
   const s = Number(liveValue('popupDelay', (Number(C.POPUP_DELAY) || 0) / 1000));
   return Math.round(Math.min(120, Math.max(0, Number.isFinite(s) ? s : 0)) * 1000);
+}
+
+// the red note shown while the event is hidden: the dashboard's words, else HIDDEN_NOTE in upcomingConfig.js
+export function hiddenNoteLive() {
+  const v = liveValue('hiddenNote', '');
+  const own = typeof v === 'string' ? v.trim() : '';
+  return own || String(C.HIDDEN_NOTE || '').trim();
 }
 
 export function popupDescLive() {

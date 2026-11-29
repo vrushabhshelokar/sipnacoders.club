@@ -2,6 +2,7 @@
 // or (hidden) while the whole event is switched off (dashboard -> Upcoming event -> Show Vibe-A-Thon). The hidden version does not name the event.
 import { Link } from 'react-router-dom';
 import { useLinks } from './siteLive';
+import HiddenNote from './HiddenNote';
 
 export default function RegistrationClosed({ hidden = false }) {
   const LINKS = useLinks();
@@ -15,6 +16,7 @@ export default function RegistrationClosed({ hidden = false }) {
             ? 'There is nothing to register for right now. Follow us on Instagram to hear about the next event first.'
             : 'Thank you for the response. Follow us on Instagram to hear about the next event first.'}
         </p>
+        {hidden && <div style={{ maxWidth: 640, margin: '26px auto 0' }}><HiddenNote /></div>}
         <div className="s-actions" style={{ justifyContent: 'center' }}>
           <a className="s-btn s-btn-light" href={LINKS.instagram} target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
           <Link className="s-btn s-btn-ghost" to="/">Back to home</Link>

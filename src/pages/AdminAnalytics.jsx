@@ -81,12 +81,13 @@ const FILE_DEFAULTS = {
   popupDelay: Math.round((Number(C.POPUP_DELAY) || 0) / 1000),
   popupLogo: null,
   popupDesc: '',
+  hiddenNote: '',
   // Site content tab: links, numbers, words, pictures, lists and past events (admin/siteKeys.js)
   ...SITE_DEFAULTS,
 };
 const SETTING_KEYS = Object.keys(FILE_DEFAULTS);
 const OBJECT_KEYS = ['banner', 'timeline', 'details', 'eventDetails', 'eventPoints', 'eventBanners', 'popupLogo', ...SITE_KEYS];   // saved as a whole; equal to the code file = "not changed"
-const UPCOMING_KEYS = ['eventType', 'eventName', 'eventLink', 'eventStart', 'hideAfter', 'upcomingShow', 'vibePopup', 'eventDetails', 'details', 'eventPoints', 'eventBanners', 'popupTheme', 'popupDelay', 'popupLogo', 'popupDesc'];   // the Upcoming event tab
+const UPCOMING_KEYS = ['eventType', 'eventName', 'eventLink', 'eventStart', 'hideAfter', 'upcomingShow', 'vibePopup', 'eventDetails', 'details', 'eventPoints', 'eventBanners', 'popupTheme', 'popupDelay', 'popupLogo', 'popupDesc', 'hiddenNote'];   // the Upcoming event tab
 const BANNER_KEYS = ['banner', ...SITE_KEYS];                           // these belong to the Site content tab, the rest of the settings to the Events tab
 
 const TABS = [['overview', 'Overview'], ['upcoming', 'Upcoming event'], ['events', 'Events'], ['content', 'Site content'], ['automation', 'Automation']];
@@ -582,6 +583,7 @@ export default function AdminAnalytics() {
     if (typeof patch.eventName === 'string' && patch.eventName.length > 60) problems.push('Event name: at most 60 letters.');
     if (typeof patch.eventLink === 'string' && !PDF_LINK_OK(patch.eventLink)) problems.push('Register button link: start it with / (a page of this site) or https://, and use no spaces.');
     if (typeof patch.popupDesc === 'string' && patch.popupDesc.length > 120) problems.push('Popup words: at most 120 letters.');
+    if (typeof patch.hiddenNote === 'string' && patch.hiddenNote.length > 240) problems.push('Note while the event is hidden: at most 240 letters.');
     if (typeof patch.psAlertText === 'string' && patch.psAlertText.length > 120) problems.push('Alert strip point 1: at most 120 letters.');
     if (typeof patch.psAlertText2 === 'string' && patch.psAlertText2.length > 120) problems.push('Alert strip point 2: at most 120 letters.');
     if (typeof patch.popupTheme === 'number' && !(Number.isInteger(patch.popupTheme) && patch.popupTheme >= 0 && patch.popupTheme <= 21)) problems.push('Popup design number: a whole number from 0 to 21.');

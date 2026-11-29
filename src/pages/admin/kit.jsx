@@ -113,7 +113,7 @@ export const KEY_LABELS = {
   psShow: 'Problem Statement section', psUnlockNow: 'Problem statement buttons', psReleaseAt: 'Problem statement Timeline date', psAlertText: 'Alert strip point 1', psAlertText2: 'Alert strip point 2', psPdf: 'PDF link', psCount: 'Number of problem statements',
   banner: 'Announcement banner', timeline: 'Timeline rows', details: 'Detail boxes',
   eventType: 'Kind of event', eventName: 'Event name', eventLink: 'Register button link', eventDetails: 'Event detail boxes', eventPoints: 'Description points',
-  eventBanners: 'Event banners', popupTheme: 'Popup design number', popupDelay: 'Popup delay (seconds)', popupLogo: 'Popup logo', popupDesc: 'Popup words',
+  eventBanners: 'Event banners', popupTheme: 'Popup design number', popupDelay: 'Popup delay (seconds)', popupLogo: 'Popup logo', popupDesc: 'Popup words', hiddenNote: 'Note while the event is hidden',
   siteLinks: 'Links', siteStats: 'Numbers on the Home page', siteText: 'Headings and sentences', sitePictures: 'Membership poster / founding crew photo',
   faq: 'Questions and answers', voices: 'Member voices', wins: 'Wins and projects', joinSteps: 'Steps to join', tracks: 'What we do (tracks)', tools: 'Tools and platforms', pastEvents: 'Past events and photos',
 };

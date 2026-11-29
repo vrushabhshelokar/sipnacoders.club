@@ -134,6 +134,9 @@ export const POPUP_TEXT = {
 };
 // true = once EVENT_NAME is filled the popup says "<name> is coming"; false = it stays mysterious
 export const POPUP_SHOW_NAME = true;
+// The red "Event update" note on the Upcoming page and on /register. It shows ONLY while the event is hidden
+// (dashboard -> Upcoming event -> Show the event on the site = Hidden). Change the words here, or in the dashboard without a deploy.
+export const HIDDEN_NOTE = 'Sorry for the inconvenience. Due to some internal and college-side issues, the Vibe-A-Thon has been delayed. Please stay connected with us on Instagram for the new dates and further event details.';
 export const POPUP_DELAY = 2000;          // milliseconds to wait after the opening animation (2000 = 2 seconds)
 export const POPUP_SEEN_KEY = 'scc-hack-popup-1';   // change the number (…-2) to show the popup again to people who already closed it
 export const POPUP_SKIP_ON = ['/register', '/upcoming', '/admin/visitor-analytics'];   // pages where the popup never appears
