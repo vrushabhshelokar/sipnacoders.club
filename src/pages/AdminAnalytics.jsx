@@ -35,7 +35,7 @@ const SOURCE_NAMES = {
 };
 const DEVICE_NAMES = { mobile: 'Phone', desktop: 'Laptop / desktop', tablet: 'Tablet' };
 const CLICK_NAMES = {
-  'register-vibeathon': 'Vibe-A-Thon register button', 'register-codeclash': 'Code Clash register button', membership: 'Membership form button',
+  'register-vibeathon': 'Vibe-A-Thon register button', membership: 'Membership form button',
 };
 
 // what the code files say today. The dashboard shows these until an admin changes something.
@@ -52,6 +52,7 @@ const FILE_DEFAULTS = {
   vibePopup: VIBEATHON_POPUP,
   upcomingShow: !!C.SHOW_UPCOMING,
   flowShow: !!C.SHOW_FLOW,
+  round2Details: false,   // false = every Round 2 block says "Publishing soon"
   hideAfter: C.HIDE_AFTER || '',
   eventStart: C.EVENT_START || '',
   currentRound: Math.round(Number(C.CURRENT_ROUND)) === 2 ? 2 : 1,
@@ -80,12 +81,13 @@ const FILE_DEFAULTS = {
   popupDelay: Math.round((Number(C.POPUP_DELAY) || 0) / 1000),
   popupLogo: null,
   popupDesc: '',
+  hiddenNote: '',
   // Site content tab: links, numbers, words, pictures, lists and past events (admin/siteKeys.js)
   ...SITE_DEFAULTS,
 };
 const SETTING_KEYS = Object.keys(FILE_DEFAULTS);
 const OBJECT_KEYS = ['banner', 'timeline', 'details', 'eventDetails', 'eventPoints', 'eventBanners', 'popupLogo', ...SITE_KEYS];   // saved as a whole; equal to the code file = "not changed"
-const UPCOMING_KEYS = ['eventType', 'eventName', 'eventLink', 'eventStart', 'hideAfter', 'upcomingShow', 'vibePopup', 'eventDetails', 'details', 'eventPoints', 'eventBanners', 'popupTheme', 'popupDelay', 'popupLogo', 'popupDesc'];   // the Upcoming event tab
+const UPCOMING_KEYS = ['eventType', 'eventName', 'eventLink', 'eventStart', 'hideAfter', 'upcomingShow', 'vibePopup', 'eventDetails', 'details', 'eventPoints', 'eventBanners', 'popupTheme', 'popupDelay', 'popupLogo', 'popupDesc', 'hiddenNote'];   // the Upcoming event tab
 const BANNER_KEYS = ['banner', ...SITE_KEYS];                           // these belong to the Site content tab, the rest of the settings to the Events tab
 
 const TABS = [['overview', 'Overview'], ['upcoming', 'Upcoming event'], ['events', 'Events'], ['content', 'Site content'], ['automation', 'Automation']];
@@ -110,7 +112,7 @@ const SECTIONS = [
         hint: 'Leave a date empty to use the one written in the code files.',
         items: [
           { key: 'eventStart', type: 'date', label: 'Event start', hint: 'The big card counts down to this moment. The same box is in the Upcoming event tab.' },
-          { key: 'psReleaseAt', type: 'date', label: 'Problem statement PDF release time', hint: 'Before this moment View PS and Download are locked and show a countdown. The Timeline row on the page follows it.' },
+          { key: 'psReleaseAt', type: 'date', label: 'Problem statement PDF release time', hint: 'Only the date shown in the Timeline row. It does not open or lock anything: use the "Problem statement buttons" switch (Problem statements block below) for that.' },
           { key: 'currentRound', type: 'select', label: 'Current round', options: [[1, 'Round 1'], [2, 'Round 2']] },
           { key: 'roundEnd1', type: 'date', label: 'Round 1 ends' },
           { key: 'roundEnd2', type: 'date', label: 'Round 2 ends' },
@@ -118,9 +120,9 @@ const SECTIONS = [
       },
       {
         title: 'Alert strip (amber strip at the top of the Vibe-A-Thon page)',
-        hint: 'To change the date, edit it in point 1 and press Save changes. Point 1 empty = the usual words. Point 2 is optional: it is shown right after point 1 on the same moving line (empty = only point 1). The strip goes away by itself once the problem statement PDF is added and its release time has come.',
+        hint: 'To change the date, edit it in point 1 and press Save changes. Point 1 empty = the usual words. Point 2 is optional: it is shown right after point 1 on the same moving line (empty = only point 1). The strip goes away once the problem statement buttons are switched on.',
         items: [
-          { key: 'psAlertText', type: 'line', max: 120, label: 'Point 1', placeholder: 'Problem Statement tentative publish on 21 Nov, IST', wide: true, hint: 'At most 120 letters.' },
+          { key: 'psAlertText', type: 'line', max: 120, label: 'Point 1', placeholder: 'Problem Statement will be published soon', wide: true, hint: 'At most 120 letters.' },
           { key: 'psAlertText2', type: 'line', max: 120, label: 'Point 2 (new)', placeholder: 'Optional. Shown right after point 1.', wide: true, hint: 'At most 120 letters. Shown right after point 1, on the same moving line. Empty = only point 1.' },
         ],
       },
@@ -146,12 +148,19 @@ const SECTIONS = [
         ],
       },
       {
+        title: 'Round 2',
+        hint: 'Round 2 is shown as "Publishing soon" until you switch its details on. The change is live as soon as you press Save changes.',
+        items: [
+          { key: 'round2Details', label: 'Round 2 details', on: 'Shown', off: 'Publishing soon', hint: 'Off: the Round 2 fee box, the Round 2 row of the timeline and the Round 2 card of the event flow show only "Publishing soon". On: the full Round 2 details (fee, payment window, what is included, the 18-hour plan) appear in their place, and the rulebook and journey add the Round 2 fee lines.' },
+        ],
+      },
+      {
         title: 'Problem statements (Round 1 briefing)',
-        hint: 'The "Problem Statement Release" section with the View PS and Download buttons. The buttons open by themselves at the release time, once a PDF link is set.',
+        hint: 'The "Problem Statement Release" section with the View PS and Download buttons. The buttons stay locked until you switch them on below (no schedule).',
         items: [
           { key: 'psShow', label: 'Problem Statement Release section', on: 'Shown', off: 'Hidden', hint: 'Hides the whole section on the Vibe-A-Thon page.' },
-          { key: 'psUnlockNow', label: 'Open the PDF buttons right now', on: 'Open now', off: 'On schedule', hint: 'Opens View PS and Download at once, before the release time. Needs the PDF link below.' },
-          { key: 'psPdf', type: 'text', label: 'PDF link', placeholder: '/Vibe-A-Thon-Problem-Statements.pdf or https://...', wide: true, hint: 'A file from the public folder (starts with /) or a full https:// link. A link to another website opens in a new tab, it cannot be saved with the Download button.' },
+          { key: 'psUnlockNow', label: 'Problem statement buttons (View PS and Download)', on: 'Open', off: 'Locked', hint: 'Locked until you switch this on, and it does not follow any schedule. Switch on, then press Save changes: View PS then shows the 5 domains. Download uses the PDF link below (empty = the Round 1 PDF already added to the site).' },
+          { key: 'psPdf', type: 'text', label: 'PDF link', placeholder: 'Empty = the Round 1 PDF added to the site', wide: true, hint: 'Leave this empty to use the Round 1 PDF that is already in the public folder. Only fill it to use another file (a path starting with /, or an https:// link). Visitors never see this link while the buttons are Locked. A link to another website opens in a new tab and cannot be saved with the Download button. The saved file is always named VIBEATHON R1 PS.pdf.' },
           { key: 'psCount', type: 'number', label: 'How many problem statements', min: 1, max: 99 },
         ],
       },
@@ -387,9 +396,11 @@ function DailyChart({ days }) {
 
 /* sum the daily objects for the chosen range */
 function aggregate(days) {
-  const sum = { visits: 0, pages: {}, devices: {}, sources: {}, clicks: {}, hours: Array(24).fill(0) };
+  const sum = { visits: 0, newVisitors: 0, returning: 0, pages: {}, devices: {}, sources: {}, clicks: {}, hours: Array(24).fill(0) };
   for (const d of days) {
     sum.visits += d.visits;
+    sum.newVisitors += d.newVisitors || 0;
+    sum.returning += d.returning || 0;
     for (const [h, v] of Object.entries(d.hours || {})) { const i = Number(h); if (i >= 0 && i < 24) sum.hours[i] += Number(v) || 0; }
     for (const bucket of ['pages', 'devices', 'sources', 'clicks']) {
       for (const [k, v] of Object.entries(d[bucket] || {})) sum[bucket][k] = (sum[bucket][k] || 0) + v;
@@ -572,6 +583,7 @@ export default function AdminAnalytics() {
     if (typeof patch.eventName === 'string' && patch.eventName.length > 60) problems.push('Event name: at most 60 letters.');
     if (typeof patch.eventLink === 'string' && !PDF_LINK_OK(patch.eventLink)) problems.push('Register button link: start it with / (a page of this site) or https://, and use no spaces.');
     if (typeof patch.popupDesc === 'string' && patch.popupDesc.length > 120) problems.push('Popup words: at most 120 letters.');
+    if (typeof patch.hiddenNote === 'string' && patch.hiddenNote.length > 240) problems.push('Note while the event is hidden: at most 240 letters.');
     if (typeof patch.psAlertText === 'string' && patch.psAlertText.length > 120) problems.push('Alert strip point 1: at most 120 letters.');
     if (typeof patch.psAlertText2 === 'string' && patch.psAlertText2.length > 120) problems.push('Alert strip point 2: at most 120 letters.');
     if (typeof patch.popupTheme === 'number' && !(Number.isInteger(patch.popupTheme) && patch.popupTheme >= 0 && patch.popupTheme <= 21)) problems.push('Popup design number: a whole number from 0 to 21.');
@@ -630,7 +642,8 @@ export default function AdminAnalytics() {
   const pageTotal = Object.values(agg.pages).reduce((s, v) => s + v, 0);
   const deviceTotal = Object.values(agg.devices).reduce((s, v) => s + v, 0);
   const sourceTotal = Object.values(agg.sources).reduce((s, v) => s + v, 0);
-  const registerClicks = (agg.clicks['register-vibeathon'] || 0) + (agg.clicks['register-codeclash'] || 0);
+  const registerClicks = agg.clicks['register-vibeathon'] || 0;
+  const visitorKinds = agg.newVisitors + agg.returning;
   const registerViews = agg.pages['/register'] || 0;
   const configured = !data || data.configured !== false;
 
@@ -793,6 +806,17 @@ export default function AdminAnalytics() {
                     <h2 id="ad-h-dev">Phone or laptop</h2>
                     <p className="ad-sub">Share of visits by device.</p>
                     <BarList rows={toRows(agg.devices, DEVICE_NAMES)} total={deviceTotal} />
+                  </section>
+
+                  <section className="ad-panel" aria-labelledby="ad-h-ret">
+                    <h2 id="ad-h-ret">New and returning visitors</h2>
+                    <p className="ad-sub">New: this browser opened the site for the first time. Returning: it came back on a later day. Each browser is counted once a day.</p>
+                    <BarList
+                      rows={[{ label: 'New visitors', value: agg.newVisitors }, { label: 'Returning visitors', value: agg.returning }]}
+                      total={visitorKinds}
+                      empty="No visitors counted in this range yet."
+                    />
+                    <p className="ad-note ad-note-tight">Counting started when this update went live, so older days show 0. A visitor who clears the browser data or opens the site on another device counts as new.</p>
                   </section>
 
                   <section className="ad-panel" aria-labelledby="ad-h-src">

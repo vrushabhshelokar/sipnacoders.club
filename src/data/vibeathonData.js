@@ -57,7 +57,9 @@ export const WHY_PARTICIPATE = [
   
 ];
 
-export const EVENT_JOURNEY = [
+/* Round 2 details: the lines marked `r2 ? [...] : []` below only exist when the "Round 2 details" switch is ON
+   (dashboard -> Events tab -> Vibe-A-Thon -> Round 2). With the switch OFF the page says "Publishing soon" for Round 2. */
+export const buildJourney = (r2 = false) => [
   {
   stage: '01',
   label: 'Stage 01',
@@ -98,7 +100,7 @@ export const EVENT_JOURNEY = [
   points: [
     'The jury checks your project, live demo, and GitHub code',
     'Top 75 teams announced: 17–18 Dec 2026',
-    // 'Selected teams must pay the ₹500 Round 2 fee between 17–22 Dec 2026 (food and stay included)',
+    ...(r2 ? ['Selected teams must pay the ₹500 Round 2 fee between 17–22 Dec 2026 (food and stay included)'] : []),
   ],
 },
   {
@@ -124,7 +126,10 @@ export const EVENT_JOURNEY = [
    SECTION 4 — RULEBOOK CATEGORIES
    6 consolidated categories. Update TBD placeholders when confirmed.
    ===================================================================== */
-export const RULEBOOK_CATEGORIES = [
+export const EVENT_JOURNEY = buildJourney(false);   // the "switch OFF" version (the page itself uses buildJourney(switch))
+
+
+export const buildRulebook = (r2 = false) => [
   {
     id: '01',
     tag: 'TEAM_PROTOCOLS',
@@ -140,22 +145,20 @@ export const RULEBOOK_CATEGORIES = [
     ],
   },
   {
-  id: '02',
-  tag: 'FORMAT_TIMELINE',
-  title: 'Event Format & Timeline',
-  icon: 'GitBranch',
-  intro: 'Two rounds. Three stages. One evolving challenge.',
-  points: [
-    'Round 1 (Online Qualifier): Build and deploy the initial 25% frontend module of one selected problem statement using AI-assisted tools.',
-    'Round 1 submission requires a live Vercel deployment URL and a public GitHub repository with a README Vibe Log.',
-    'Round 1 registration & submission deadline: 12 December 2026.',
-    'Top 75 qualifying teams announced: 17–18 December 2026.',
-    'Round 2A (12-Hour Online Build): Teams receive the next 50% of the problem statement and expand their existing projects.',
-    'Round 2B (6-Hour Offline Build): Teams receive the final 25% of the problem statement and complete their solutions at Sipna COET, Amravati.',
-    'The hybrid finale combines 12 hours of online development and 6 hours of offline development.',
-    'Final project presentations and prize distribution: 26 December 2026.'
-  ],
-},
+    id: '02',
+    tag: 'FORMAT_TIMELINE',
+    title: 'Event Format & Timeline',
+    icon: 'GitBranch',
+    intro: 'Two rounds. One chance. Know the full format end to end.',
+    points: [
+      'Round 1 (Online Qualifier): Build and deploy one problem statement module using AI-assisted tools.',
+      'Round 1 submission requires a live Vercel deployment URL and a public GitHub repository with a README Vibe Log.',
+      'Round 1 registration & submission deadline: 12 December 2026.',
+      'Top 75 qualifying teams announcement: 17–18 December 2026.',
+      //'Round 2 payment window: 17 December – 22 December 2026 (only for Top 75 qualifiers).',
+      'Round 2 (Offline Finale): 26–27 December 2026 at Sipna COET, Amravati — a continuous 18-hour build marathon.',
+    ],
+  },
   {
     id: '03',
     tag: 'REG_PROTOCOLS',
@@ -165,7 +168,7 @@ export const RULEBOOK_CATEGORIES = [
     points: [
       'Round 1 Registration Fee: ₹200 per team (payable during initial registration, deadline: 12 December 2026).',
       // 'Teams qualifying for the Top 75 must pay an additional ₹500 during the payment window (17–22 December 2026).',
-      'lunch and evening meal for the entire event will be provided.',
+      'Food and campus accommodation for the entire 18-hour event.',
       // 'Total potential fee for a qualifying team is ₹700 across both phases (non-qualifying teams pay only ₹200).',
       'Round 2 payment instructions will be shared directly with qualified teams.',
       'All official registrations and payments must be processed solely through sipnacoders.club.',
@@ -183,7 +186,7 @@ export const RULEBOOK_CATEGORIES = [
     'Include at least one functional AI feature.',
     'Deploy your project on Vercel.',
     'Submit a public GitHub repository with a Vibe Log in README.md.',
-    'Round 1 submissions close on 12 December 2026 at 11:59 PM.',
+    'Round 1 submissions close on 6 December 2026 at 11:59 PM.',
   ],
 },
   {
@@ -215,6 +218,7 @@ export const RULEBOOK_CATEGORIES = [
   ],
 },
 ];
+export const RULEBOOK_CATEGORIES = buildRulebook(false);   // the "switch OFF" version (the page itself uses buildRulebook(switch))
 
 
 /* =====================================================================
@@ -269,7 +273,8 @@ export const FEE_DATA = {
   round2: {
     title: 'Round 2',
     subtitle: 'Top 75 Qualifiers Only',
-    amount: '-',
+    amount: '-',          // shown nowhere while the Round 2 box says "Publishing soon" (and the search-engine text keeps it neutral)
+    liveAmount: '₹500',   // the amount people see when the "Round 2 details" switch is ON
     unit: 'additional / team',
     payable: 'Payable only by teams qualifying for Round 2',
     inclusions: [
@@ -284,7 +289,8 @@ export const FEE_DATA = {
 };
 
 // "Publishing soon": while this is not empty, every Round 2 block of the page (Registration Matrix box, Milestone Schedule row, Event Flow card) shows ONLY this text.
-// When Round 2 is ready, set it to '' (two quotes, nothing between) and the full Round 2 content is back everywhere.
+// You do not need to edit this: the "Round 2 details" switch in the dashboard (Events tab -> Vibe-A-Thon -> Round 2) turns the full Round 2 content on and off live.
+// (Setting it to '' here shows the full Round 2 content always, whatever the switch says.)
 export const ROUND2_SOON = 'Publishing soon';
 
 export const PARTICIPANT_TIERS = [
@@ -296,10 +302,13 @@ export const PARTICIPANT_TIERS = [
     accent: '#7cf2d4',
     accentRgb: '124, 242, 212',
     icon: 'Trophy',
-    certBadge: 'CASH + PERKS',
+    certBadge: 'CASH PRIZES',
     certType: 'Physical Trophy & Cash',
     rewards: [
       'Cash prizes from ₹50,000+ pool (₹25,000 1st / ₹10,000 2nd / ₹5,000 3rd)',
+      'HackerRank Infinity Subscription',
+      'Mock Interview Credits',
+      'Official HackerRank Goodies & Access to 1,500+ AI Tools',
     ],
   },
   {
@@ -313,7 +322,8 @@ export const PARTICIPANT_TIERS = [
     certBadge: 'PHYSICAL CERTIFICATE',
     certType: 'Printed Hardcopy',
     rewards: [
-      'Food & accommodation provided on campus',
+      'Official physical HackerRank campus crew Certificate of Participation',
+      'Food & 18-hour accommodation provided on campus',
     ],
   },
   {
@@ -327,6 +337,7 @@ export const PARTICIPANT_TIERS = [
     certBadge: 'DIGITAL E-CERTIFICATE',
     certType: 'Verified e-Certificate',
     rewards: [
+      'Official HackerRank campus crew e-Certificate of Participation',
       'Qualifier problem statement review & jury evaluation',
     ],
   },
@@ -336,15 +347,15 @@ export const CERTIFICATE_SUMMARY = [
   {
     category: '1st, 2nd & 3rd Place',
     scope: 'Podium Winners',
-    recognition: 'Cash prizes',
-    format: 'Cash',
+    recognition: 'Cash prizes + HackerRank rewards',
+    format: 'Cash + Goodies + Accolades',
     badge: 'WINNERS',
     accent: '#7cf2d4',
   },
   {
     category: 'Other Round 2 Participants',
     scope: 'Offline Finalists',
-    recognition: 'Physical Certificate',
+    recognition: 'Official physical HackerRank campus crew Certificate',
     format: 'Physical Certificate',
     badge: 'PHYSICAL',
     accent: '#4c8dff',
@@ -352,7 +363,7 @@ export const CERTIFICATE_SUMMARY = [
   {
     category: 'Round 1 Participants',
     scope: 'All Qualifier Teams',
-    recognition: 'e-Certificate',
+    recognition: 'HackerRank campus crew e-Certificate',
     format: 'Digital e-Certificate',
     badge: 'E-CERTIFICATE',
     accent: '#94a3b8',
@@ -370,7 +381,7 @@ export const EVENT_SCHEDULE = [
     phase: 'PRE-EVENT',
     milestone: 'Registration Opens',
     time: '11:00 AM',
-    date: '3 Dec 2026',
+    date: '16 Nov 2026',
     desc: 'Official registration form goes live. Teams (1–4 members) can register and submit participant details.',
     accent: '#7cf2d4',
     accentRgb: '124, 242, 212',
@@ -381,7 +392,7 @@ export const EVENT_SCHEDULE = [
     phase: 'ROUND 1',
     milestone: 'Problem Statements Released',
     time: '-',
-    date: '3 Nov 2026',
+    date: ' Nov 2026',
     desc: '10 problem statements are published. Teams choose one and begin building their Round 1 module.',
     accent: '#4c8dff',
     accentRgb: '76, 141, 255',
@@ -392,7 +403,7 @@ export const EVENT_SCHEDULE = [
     phase: 'ROUND 1',
     milestone: 'Round 1 Registration & Submission Deadline',
     time: '11:59 PM',
-    date: '10 Dec 2026',
+    date: '12 Dec 2026',
     desc: 'Final deadline for Round 1 registration (₹200/team) and submission of GitHub repo & live Vercel URL.',
     accent: '#ff5468',
     accentRgb: '255, 84, 104',
@@ -415,8 +426,7 @@ export const EVENT_SCHEDULE = [
     milestone: 'Round 2 Payment Window',
     time: 'Finalist Portal',
     date: '17–22 Dec 2026',
-    desc: 'Details will be share soon',
-    // desc: 'Top 75 qualifying teams pay the ₹500 Round 2 fee (covering food and stay for the 18-hour event).',
+    desc: 'Top 75 qualifying teams pay the ₹500 Round 2 fee (covering food and stay for the 18-hour event).',   // shown only when the "Round 2 details" switch is ON
     accent: '#7cf2d4',
     accentRgb: '124, 242, 212',
     icon: 'CreditCard',

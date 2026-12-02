@@ -8,12 +8,16 @@ function buildActions(banner) {
   list.push(
     { group: 'Registration', id: 'vr-on', label: 'Open Vibe-A-Thon registration', patch: { vibeRegistration: true } },
     { group: 'Registration', id: 'vr-off', label: 'Close Vibe-A-Thon registration', patch: { vibeRegistration: false } },
+    { group: 'Whole event', id: 'ev-show', label: 'Show the Vibe-A-Thon on the site', patch: { upcomingShow: true } },
+    { group: 'Whole event', id: 'ev-hide', label: 'Hide the Vibe-A-Thon completely (popup, menu number, page and Register form)', patch: { upcomingShow: false } },
     { group: 'Popups', id: 'vp-on', label: 'Turn the Vibe-A-Thon popup on', patch: { vibePopup: true } },
     { group: 'Popups', id: 'vp-off', label: 'Turn the Vibe-A-Thon popup off', patch: { vibePopup: false } },
+    { group: 'Round 2', id: 'r2-show', label: 'Show the Round 2 details', patch: { round2Details: true } },
+    { group: 'Round 2', id: 'r2-hide', label: 'Put Round 2 back to "Publishing soon"', patch: { round2Details: false } },
     { group: 'Problem statements', id: 'ps-show', label: 'Show the Problem Statement section', patch: { psShow: true } },
     { group: 'Problem statements', id: 'ps-hide', label: 'Hide the Problem Statement section', patch: { psShow: false } },
-    { group: 'Problem statements', id: 'ps-open', label: 'Open the PDF buttons (needs a PDF link)', patch: { psUnlockNow: true } },
-    { group: 'Problem statements', id: 'ps-sched', label: 'Put the PDF buttons back on their release time', patch: { psUnlockNow: false } },
+    { group: 'Problem statements', id: 'ps-open', label: 'Open the problem statement buttons (View PS and Download)', patch: { psUnlockNow: true } },
+    { group: 'Problem statements', id: 'ps-sched', label: 'Lock the problem statement buttons', patch: { psUnlockNow: false } },
     { group: 'Announcement banner', id: 'bn-show', label: 'Show the banner (with the words saved now)', patch: { banner: { ...banner, on: true } }, needs: banner.text ? '' : 'Write the banner words first (Site content tab) and save them.' },
     { group: 'Announcement banner', id: 'bn-hide', label: 'Hide the banner', patch: { banner: { ...banner, on: false } } },
   );

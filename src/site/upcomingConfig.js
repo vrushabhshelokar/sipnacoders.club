@@ -2,7 +2,8 @@
 //  UPCOMING EVENT CONTROL PANEL  -  the only file you edit for the popup and the Upcoming events card.
 //
 //  EVERY DAY YOU ONLY NEED THESE THREE LINES:
-//    1) SHOW_UPCOMING   true  = popup + Upcoming card are ON        false = both are OFF (no event right now)
+//    1) SHOW_UPCOMING   true  = popup + Upcoming card + Register page are ON     false = the whole event is hidden (no event right now)
+//                       (the dashboard has the same button: Upcoming event tab -> Show the event on the site)
 //    2) EVENT_TYPE      'hackathon'  or  'workshop'  or  'online'
 //    3) SHOW_POPUP      true  = the popup shows                     false = no popup (the Upcoming events button,
 //                                                                          "1 upcoming event found" and the card all stay)
@@ -47,7 +48,7 @@ export const ROUND_END = { 1: '', 2: '' };     // when Round 1 ends, when Round 
 // A box left '' stays "Will be revealed soon". Type a detail and "Try to decrypt" types it out in its box.
 // Only the block of your EVENT_TYPE is used. Examples: Format '18 hours', Team size '4 members', Venue 'Seminar Hall'.
 export const DETAILS = {
-  hackathon: { Format: '18-hour build-a-thon', Rounds: '2 (online + offline)', 'Team size': '1 to 4 members', Theme: 'AI & vibe coding', Prizes: '₹50,000+ cash' },
+  hackathon: { Format: '18-hour build-a-thon', Rounds: '2 (online + offline)', 'Team size': '1 to 4 members', Theme: 'AI & vibe coding', Prizes: '₹50,000+ in cash prizes' },
   workshop: { Topic: '', Speaker: '', Duration: '', Venue: '', Seats: '', Registration: '' },
   online: { Platform: '', Host: '', Duration: '', 'Join link': '', Certificate: '', Registration: '' },
 };
@@ -133,6 +134,9 @@ export const POPUP_TEXT = {
 };
 // true = once EVENT_NAME is filled the popup says "<name> is coming"; false = it stays mysterious
 export const POPUP_SHOW_NAME = true;
+// The red "Event update" note on the Upcoming page and on /register. It shows ONLY while the event is hidden
+// (dashboard -> Upcoming event -> Show the event on the site = Hidden). Change the words here, or in the dashboard without a deploy.
+export const HIDDEN_NOTE = 'Sorry for the inconvenience. Due to some internal and college-side issues, the Vibe-A-Thon has been delayed. Please stay connected with us on Instagram for the new dates and further event details.';
 export const POPUP_DELAY = 2000;          // milliseconds to wait after the opening animation (2000 = 2 seconds)
 export const POPUP_SEEN_KEY = 'scc-hack-popup-1';   // change the number (…-2) to show the popup again to people who already closed it
 export const POPUP_SKIP_ON = ['/register', '/upcoming', '/admin/visitor-analytics'];   // pages where the popup never appears

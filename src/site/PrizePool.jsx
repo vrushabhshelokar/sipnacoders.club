@@ -1,24 +1,25 @@
 // Section 5: Prize Pool, Registration Fees & What's Included
 // Structured Layout:
 // Row 1 (Two Equal Columns):
-//   - Left: PRIZE DISTRIBUTION // FINALE (Total Pool ₹40k+, 18-Hour Finale, 1st, 2nd, 3rd)
+//   - Left: PRIZE DISTRIBUTION // FINALE (Total Pool ₹50k+, 18-Hour Finale, 1st, 2nd, 3rd)
 //   - Right: REGISTRATION MATRIX // TWO-PHASE (Round 1 ₹200, Round 2 ₹500, Inclusions, Total Callout)
 // Row 2 (Full Width):
 //   - PARTICIPANT TIERS // RECOGNITION (Tiers 01, 02, 03 & Certificate Distribution Matrix)
 import { Reveal } from './ui';
 import { Icon } from './Icons';
 import SoonChip from './SoonChip';
+import { useRound2Soon } from './round2';
 import {
   PRIZE_DATA,
   FEE_DATA,
 
-  ROUND2_SOON,
   PARTICIPANT_TIERS,
   CERTIFICATE_SUMMARY,
 } from '../data/vibeathonData';
 import './PrizePool.css';
 
 export default function PrizePool() {
+  const round2Soon = useRound2Soon();   // "Publishing soon", or '' once the Round 2 details switch is on
   const { totalPool, eventHighlight, distribution } = PRIZE_DATA;
   const firstPrize = distribution.find((p) => p.rank === '01');
   const runnerUpPrizes = distribution.filter((p) => p.rank !== '01');
@@ -40,6 +41,7 @@ export default function PrizePool() {
         {/* LEFT COLUMN: PRIZE DISTRIBUTION // FINALE */}
         <Reveal delay={60} className="pp-col-reveal">
           <div className="pp-card pp-prize-col-card" role="region" aria-label="Prize Distribution">
+            <span className="pp-hero-ghost" aria-hidden="true">50K</span>
             <span className="pp-hero-ghost" aria-hidden="true">50K</span>
 
             <div className="pp-card-ribbon" aria-hidden="true">
@@ -152,7 +154,7 @@ export default function PrizePool() {
 
                 {/* Round 2 Fee Box */}
                 <div className="pp-phase-box pp-phase-r2">
-                  {ROUND2_SOON ? (
+                  {round2Soon ? (
                     <>
                       <h3 className="pp-phase-name">{FEE_DATA.round2.title}</h3>
                       <SoonChip className="is-strip" />
@@ -165,7 +167,7 @@ export default function PrizePool() {
                           <h3 className="pp-phase-name">{FEE_DATA.round2.title}</h3>
                         </div>
                         <div className="pp-phase-cost">
-                          <span className="pp-cost-val highlight">{FEE_DATA.round2.amount}</span>
+                          <span className="pp-cost-val highlight">{FEE_DATA.round2.liveAmount || FEE_DATA.round2.amount}</span>
                           <span className="pp-cost-unit">{FEE_DATA.round2.unit}</span>
                         </div>
                       </div>

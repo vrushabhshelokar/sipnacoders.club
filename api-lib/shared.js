@@ -7,7 +7,8 @@ import { Redis } from '@upstash/redis';
    scc:visitors:total          all-time visits (a counter)                      (already existed)
    scc:visitors:unique_set     all-time unique browsers (a set)                 (already existed)
    scc:day:YYYY-MM-DD          one small hash per day (Indian date): visits, pv:<page>, dev:<device>,
-                               src:<source>, clk:<button>. Deleted by Redis after KEEP_DAYS.
+                               src:<source>, clk:<button>, new / ret (new and returning visitors of that day).
+                               Deleted by Redis after KEEP_DAYS.
    scc:day:YYYY-MM-DD:u        unique browsers of that day (a HyperLogLog: tiny, counts distinct)
    scc:settings                the switches saved from the admin dashboard (JSON)
    --------------------------------------------------------------------------------------------- */
@@ -22,6 +23,12 @@ export const KEYS = {
 };
 
 export const KEEP_DAYS = 90;
+
+// The same place can reach us under different names (a poster tagged ?src=ig, the Instagram app, a link from l.instagram.com).
+// Every source name goes through this, so "ig" and "instagram" are ONE row in the dashboard. It runs when a visit is counted
+// AND when the dashboard reads the days, so the numbers already stored are merged too.
+const SOURCE_ALIASES = { ig: 'instagram', insta: 'instagram', instagr: 'instagram' };
+export const canonicalSource = (name) => SOURCE_ALIASES[name] || name;
 
 // Today's date in Indian time (YYYY-MM-DD). offsetDays = 1 gives yesterday, and so on.
 export function istDay(offsetDays = 0, now = Date.now()) {
@@ -91,15 +98,15 @@ export async function readBody(req) {
    A key that is missing means "use the value written in the code files" (eventSwitches.js, upcomingConfig.js).
    --------------------------------------------------------------------------------------------- */
 export const BOOL_KEYS = [
-  'codeClashRegistration', 'vibeRegistration', 'codeClashPopup', 'vibePopup', 'codeClashSection',
-  'upcomingShow', 'flowShow', 'psShow', 'psUnlockNow',
+  'vibeRegistration', 'vibePopup',
+  'upcomingShow', 'flowShow', 'psShow', 'psUnlockNow', 'round2Details',
 ];
 export const DATE_KEYS = ['eventStart', 'roundEnd1', 'roundEnd2', 'hideAfter', 'psReleaseAt'];   // 'YYYY-MM-DDTHH:MM', Indian time
 export const INT_KEYS = { psCount: [1, 99], popupTheme: [0, 21], popupDelay: [0, 120] };                                                    // whole number, [min, max]
 export const LINK_KEYS = ['psPdf', 'eventLink'];                                                              // /file-in-public-folder.pdf or https://...
 export const OBJECT_KEYS = ['banner', 'timeline', 'details', 'eventDetails', 'eventPoints', 'eventBanners', 'popupLogo', 'siteLinks', 'siteStats', 'siteText', 'sitePictures', 'faq', 'voices', 'wins', 'joinSteps', 'tracks', 'tools', 'pastEvents'];                                    // longer content (see the clean functions below)
 export const ENUM_KEYS = { eventType: ['hackathon', 'workshop', 'online'] };       // one of these words
-export const TEXT_KEYS = { eventName: 60, popupDesc: 120, psAlertText: 120, psAlertText2: 120 };                         // one line of text, at most this long
+export const TEXT_KEYS = { eventName: 60, popupDesc: 120, hiddenNote: 240, psAlertText: 120, psAlertText2: 120 };                         // one line of text, at most this long
 export const ALL_SETTING_KEYS = [...BOOL_KEYS, ...DATE_KEYS, ...Object.keys(INT_KEYS), ...LINK_KEYS, ...OBJECT_KEYS, ...Object.keys(ENUM_KEYS), ...Object.keys(TEXT_KEYS), 'currentRound'];
 
 const DATE_RE = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/;
@@ -226,7 +233,7 @@ const hostOf = (s) => { try { return new URL(s).hostname.toLowerCase(); } catch 
 const hostIn = (s, list) => { const h = hostOf(s); return list.some((d) => h === d || h.endsWith(`.${d}`)); };
 
 // the buttons and contact links: only the ones that were changed are stored
-const SITE_LINK_KEYS = ['membershipForm', 'joinForm', 'instagram', 'linkedin', 'email'];
+const SITE_LINK_KEYS = ['membershipForm', 'joinForm', 'instagram', 'linkedin', 'email', 'whatsappGroup'];
 function cleanSiteLinks(v) {
   if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
   const out = {};
@@ -239,6 +246,7 @@ function cleanSiteLinks(v) {
     if (k !== 'joinForm' && !l.startsWith('https://')) return null;     // only the Join button may point to a page of this site
     if (k === 'instagram' && !hostIn(l, ['instagram.com'])) return null;
     if (k === 'linkedin' && !hostIn(l, ['linkedin.com', 'lnkd.in'])) return null;
+    if (k === 'whatsappGroup' && !hostIn(l, ['whatsapp.com', 'wa.me'])) return null;
     out[k] = l;
   }
   return Object.keys(out).length ? out : null;

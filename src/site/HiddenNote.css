@@ -1,0 +1,36 @@
+/* Red "Event update" note (shown while the event is hidden). Phone first. */
+.hn {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 14px;
+  width: 100%;
+  margin: 0 0 22px;
+  padding: 16px 16px;
+  text-align: left;
+  background: linear-gradient(165deg, rgba(255, 77, 87, .14), rgba(20, 10, 14, .72) 66%);
+  border: 1px solid rgba(255, 77, 87, .34);
+  border-left: 3px solid #ff4d57;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.hn-badge {
+  display: grid; place-items: center;
+  width: 42px; height: 42px;
+  color: #ff6b73;
+  background: rgba(255, 77, 87, .13);
+  border: 1px solid rgba(255, 77, 87, .38);
+}
+.hn-copy { min-width: 0; }
+.hn-tag {
+  display: block; margin-bottom: 5px;
+  font: 700 11px/1.2 var(--cy-hud, 'Chakra Petch', system-ui, sans-serif);
+  letter-spacing: .16em; text-transform: uppercase; color: #ff6b73;
+}
+.hn-text { margin: 0; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, .9); overflow-wrap: anywhere; }
+@media (min-width: 768px) {
+  .hn { padding: 20px 26px; gap: 18px; }
+  .hn-badge { width: 46px; height: 46px; }
+  .hn-text { font-size: 16px; }
+}

@@ -108,13 +108,12 @@ export function useLoad(loader, deps = []) {
 
 /* names for the settings, used in the history and in the schedule */
 export const KEY_LABELS = {
-  vibeRegistration: 'Vibe-A-Thon registration', vibePopup: 'Vibe-A-Thon popup', upcomingShow: 'Upcoming card and menu number', flowShow: 'Event Flow section',
+  vibeRegistration: 'Vibe-A-Thon registration', vibePopup: 'Vibe-A-Thon popup', upcomingShow: 'Show the event on the site', flowShow: 'Event Flow section', round2Details: 'Round 2 details',
   hideAfter: 'Hide card and popup after', eventStart: 'Event start', currentRound: 'Current round', roundEnd1: 'Round 1 ends', roundEnd2: 'Round 2 ends',
-  psShow: 'Problem Statement section', psUnlockNow: 'PDF buttons open now', psReleaseAt: 'PDF release time', psAlertText: 'Alert strip point 1', psAlertText2: 'Alert strip point 2', psPdf: 'PDF link', psCount: 'Number of problem statements',
-  codeClashRegistration: 'Code Clash registration', codeClashPopup: 'Code Clash popup', codeClashSection: 'Code Clash block on Home',
+  psShow: 'Problem Statement section', psUnlockNow: 'Problem statement buttons', psReleaseAt: 'Problem statement Timeline date', psAlertText: 'Alert strip point 1', psAlertText2: 'Alert strip point 2', psPdf: 'PDF link', psCount: 'Number of problem statements',
   banner: 'Announcement banner', timeline: 'Timeline rows', details: 'Detail boxes',
   eventType: 'Kind of event', eventName: 'Event name', eventLink: 'Register button link', eventDetails: 'Event detail boxes', eventPoints: 'Description points',
-  eventBanners: 'Event banners', popupTheme: 'Popup design number', popupDelay: 'Popup delay (seconds)', popupLogo: 'Popup logo', popupDesc: 'Popup words',
+  eventBanners: 'Event banners', popupTheme: 'Popup design number', popupDelay: 'Popup delay (seconds)', popupLogo: 'Popup logo', popupDesc: 'Popup words', hiddenNote: 'Note while the event is hidden',
   siteLinks: 'Links', siteStats: 'Numbers on the Home page', siteText: 'Headings and sentences', sitePictures: 'Membership poster / founding crew photo',
   faq: 'Questions and answers', voices: 'Member voices', wins: 'Wins and projects', joinSteps: 'Steps to join', tracks: 'What we do (tracks)', tools: 'Tools and platforms', pastEvents: 'Past events and photos',
 };
