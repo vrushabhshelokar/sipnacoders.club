@@ -10,7 +10,8 @@ import { Icon } from './Icons';
 import SoonChip from './SoonChip';
 import {
   PRIZE_DATA,
-  FEE_DATA,
+  FEE_DATA,
+
   ROUND2_SOON,
   PARTICIPANT_TIERS,
   CERTIFICATE_SUMMARY,
@@ -39,7 +40,7 @@ export default function PrizePool() {
         {/* LEFT COLUMN: PRIZE DISTRIBUTION // FINALE */}
         <Reveal delay={60} className="pp-col-reveal">
           <div className="pp-card pp-prize-col-card" role="region" aria-label="Prize Distribution">
-            <span className="pp-hero-ghost" aria-hidden="true">40K</span>
+            <span className="pp-hero-ghost" aria-hidden="true">50K</span>
 
             <div className="pp-card-ribbon" aria-hidden="true">
               <span className="pp-ribbon-tag">PRIZE DISTRIBUTION // FINALE</span>
