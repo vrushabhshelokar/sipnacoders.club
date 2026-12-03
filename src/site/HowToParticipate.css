@@ -1,0 +1,176 @@
+/* "How to participate" arrow route (Vibe-A-Thon page). Written for site/HowToParticipate.jsx. Static: nothing moves.
+   The route winds like a snake. Numbers sit inside the arrows, 1-2 words under each arrow.
+   Desktop / laptop (1024px+) also shows one short sentence under the words; phones and tablets only the words.
+   3 arrows per row (steps 1-3 go right, 4-6 go left, 7-9 go right), a turn at each side. Same shape on phone and laptop,
+   only the sizes change (phone first, then 640px+, then 1024px+). */
+
+.hp-section {
+  /* sizes: phone first, the laptop block at the bottom makes them bigger */
+  --ah: 36px;      /* arrow height = thickness of the turn */
+  --lg: 8px;       /* space between an arrow and its words */
+  --lf: clamp(15px, 4.2vw, 18px);   /* size of the words: grows with the phone width, the longest word always fits its arrow */
+  --ff: calc(var(--lf) * .9);       /* size of the small figure (Pay 200, 75, 12 hr ...) */
+  --lh: calc(var(--lf) * 2.3 + 2px);   /* height kept for the words (two lines) */
+  --rg: 16px;      /* space between rows */
+  --d: 12px;       /* depth of the arrow point and notch */
+  --o: 8px;        /* how far an arrow reaches into the next one (d - o = gap between arrows) */
+  --cd: 40px;      /* round icon on a turn */
+  --R: calc((var(--ah) * 2 + var(--lg) + var(--lh) + var(--rg)) / 2);   /* radius of a turn */
+  --pitch: calc(var(--ah) + var(--lg) + var(--lh) + var(--rg));         /* distance from one row to the next */
+
+  /* arrow shapes: r/l = points right/left, fr/fl = flat right/left end (where a turn joins) */
+  --cp-r: polygon(0 0, calc(100% - var(--d)) 0, 100% 50%, calc(100% - var(--d)) 100%, 0 100%, var(--d) 50%);
+  --cp-l: polygon(var(--d) 0, 100% 0, calc(100% - var(--d)) 50%, 100% 100%, var(--d) 100%, 0 50%);
+  --cp-r-fr: polygon(0 0, 100% 0, 100% 100%, 0 100%, var(--d) 50%);
+  --cp-l-fr: polygon(var(--d) 0, 100% 0, 100% 100%, var(--d) 100%, 0 50%);
+  --cp-l-fl: polygon(0 0, 100% 0, calc(100% - var(--d)) 50%, 100% 100%, 0 100%);
+  --cp-r-fl: polygon(0 0, calc(100% - var(--d)) 0, 100% 50%, calc(100% - var(--d)) 100%, 0 100%);
+
+  margin-top: 64px;
+  position: relative;
+}
+
+/* ---------- heading ---------- */
+.hp-head { max-width: 760px; margin-bottom: 28px; }
+
+.hp-eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font: 600 13px/1 var(--cy-hud, 'Chakra Petch', monospace);
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--cy-mint, #7cf2d4);
+}
+.hp-eyebrow::before {
+  content: ''; display: inline-block; width: 24px; height: 18px;
+  background: linear-gradient(90deg,
+    var(--cy-red, #e8283e) 0 6px, transparent 6px 9px,
+    var(--cy-red, #e8283e) 9px 15px, transparent 15px 18px,
+    var(--cy-ash, #e5e7eb) 18px 24px);
+  transform: skewX(-26deg);
+}
+
+.hp-h {
+  position: relative; display: block; width: fit-content;
+  margin: 16px 0 0;
+  font: 400 clamp(36px, 5.2vw, 68px) / .96 var(--cy-disp, 'Anton', sans-serif);
+  letter-spacing: .01em; text-transform: uppercase;
+  color: var(--cy-ash, #e5e7eb);
+}
+.hp-h::after {
+  content: ''; position: absolute; left: 56%; top: -10%;
+  width: 3px; height: 120%; pointer-events: none;
+  transform: skewX(-24deg);
+  background: var(--cy-red, #e8283e);
+  box-shadow: 0 0 14px 1px rgba(232, 40, 62, .85);
+}
+
+/* ---------- the route (3 per row) ---------- */
+.hp-wrap { position: relative; max-width: 520px; }
+.hp-route {
+  position: relative; z-index: 1;
+  list-style: none; margin: 0; padding: 0 var(--R);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--rg);
+}
+
+.hp-step { --a: #7cf2d4; --ink: #04140a; text-align: center; min-width: 0; }
+.hp-step:nth-child(1) { grid-area: 1 / 1; } .hp-step:nth-child(2) { grid-area: 1 / 2; } .hp-step:nth-child(3) { grid-area: 1 / 3; }
+.hp-step:nth-child(4) { grid-area: 2 / 3; } .hp-step:nth-child(5) { grid-area: 2 / 2; } .hp-step:nth-child(6) { grid-area: 2 / 1; }
+.hp-step:nth-child(7) { grid-area: 3 / 1; } .hp-step:nth-child(8) { grid-area: 3 / 2; } .hp-step:nth-child(9) { grid-area: 3 / 3; }
+
+/* the arrow with its number; it reaches a little into its neighbour so the arrows nest with a small gap */
+.hp-ar { display: block; height: var(--ah); width: calc(100% + var(--o)); margin-right: calc(-1 * var(--o)); }
+.hp-ar b {
+  display: grid; place-items: center; width: 100%; height: 100%;
+  font: 400 24px/1 var(--cy-disp, 'Anton', sans-serif); letter-spacing: .03em;
+  color: var(--ink); background: var(--a);
+  clip-path: var(--cp-r);
+}
+/* arrows that point left (row 2) */
+.hp-step:nth-child(4) .hp-ar, .hp-step:nth-child(5) .hp-ar, .hp-step:nth-child(6) .hp-ar {
+  margin-right: 0; margin-left: calc(-1 * var(--o));
+}
+/* arrow ends where a turn joins are flat, so the turn runs straight into them */
+.hp-step:nth-child(3) .hp-ar b { clip-path: var(--cp-r-fr); }
+.hp-step:nth-child(4) .hp-ar b { clip-path: var(--cp-l-fr); }
+.hp-step:nth-child(5) .hp-ar b { clip-path: var(--cp-l); }
+.hp-step:nth-child(6) .hp-ar b { clip-path: var(--cp-l-fl); }
+.hp-step:nth-child(7) .hp-ar b { clip-path: var(--cp-r-fl); }
+
+/* the words under an arrow */
+.hp-lb { margin-top: var(--lg); min-height: var(--lh); }
+.hp-tt b { display: block; font: 600 var(--lf)/1.15 var(--cy-hud, 'Chakra Petch', system-ui, sans-serif); color: var(--a); }
+.hp-tt i { display: block; margin-top: 2px; font: 700 var(--ff)/1.15 var(--cy-hud, 'Chakra Petch', system-ui, sans-serif); font-style: normal; letter-spacing: .02em; color: #fff; }
+.hp-step:nth-child(9) .hp-tt b { font-size: calc(var(--lf) * 1.12); }
+/* the one sentence: only drawn on desktop / laptop (below), kept for screen readers everywhere */
+.hp-ln {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* the turns: two half rings, one colour per step they join, and a round icon where the colours meet */
+.hp-curve { position: absolute; z-index: 0; width: var(--R); height: calc(var(--R) * 2); top: calc(var(--i) * var(--pitch)); pointer-events: none; }
+.hp-curve .up, .hp-curve .dn { position: absolute; left: 0; width: 100%; height: 50%; box-sizing: border-box; border: 0 solid; }
+.hp-curve .up { top: 0; border-color: var(--ta); }
+.hp-curve .dn { bottom: 0; border-color: var(--tb); }
+.hp-r { right: 0; }
+.hp-r .up { border-top-width: var(--ah); border-right-width: var(--ah); border-top-right-radius: var(--R); }
+.hp-r .dn { border-bottom-width: var(--ah); border-right-width: var(--ah); border-bottom-right-radius: var(--R); }
+.hp-l { left: 0; }
+.hp-l .up { border-top-width: var(--ah); border-left-width: var(--ah); border-top-left-radius: var(--R); }
+.hp-l .dn { border-bottom-width: var(--ah); border-left-width: var(--ah); border-bottom-left-radius: var(--R); }
+.hp-cc {
+  position: absolute; top: calc(var(--R) - var(--cd) / 2); width: var(--cd); height: var(--cd); border-radius: 50%;
+  display: grid; place-items: center; font-style: normal;
+  background: #07121e; border: 3px solid #7cf2d4; color: #7cf2d4; box-sizing: border-box;
+}
+.hp-r .hp-cc { left: calc(var(--R) - var(--ah) / 2 - var(--cd) / 2); }
+.hp-l .hp-cc { left: calc(var(--ah) / 2 - var(--cd) / 2); }
+
+/* ---------- Register button ---------- */
+.hp-cta {
+  display: flex; flex-direction: column; gap: 14px;
+  max-width: 520px; margin-top: 26px; padding: 16px;
+  background: linear-gradient(165deg, rgba(124, 242, 212, .09), rgba(12, 17, 26, .72) 62%);
+  border: 1px solid rgba(124, 242, 212, .28); border-left: 3px solid #7cf2d4;
+}
+.hp-cta p { margin: 0; font: 600 18px/1.3 var(--cy-hud, 'Chakra Petch', system-ui, sans-serif); color: #fff; }
+.hp-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 24px;
+  font: 700 15px/1 var(--cy-hud, 'Chakra Petch', system-ui, sans-serif);
+  letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+  color: #04140a; background: #7cf2d4;
+}
+.hp-btn:hover { background: #9af7e0; }
+.hp-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* ---------- bigger phones and tablets ---------- */
+@media (min-width: 640px) {
+  .hp-section { --ah: 46px; --lg: 10px; --lf: 18px; --ff: 16px; --lh: 44px; --rg: 18px; --d: 15px; --o: 10px; --cd: 54px; margin-top: 84px; }
+  .hp-head { margin-bottom: 36px; }
+  .hp-wrap { max-width: 660px; }
+  .hp-ar b { font-size: 28px; }
+  .hp-cta { max-width: 660px; flex-direction: row; align-items: center; justify-content: space-between; padding: 16px 22px; }
+}
+
+/* ---------- desktop / laptop: same snake, bigger, plus one sentence under the words ---------- */
+@media (min-width: 1024px) {
+  .hp-section { --ah: 64px; --lg: 12px; --lf: 20px; --ff: 15px; --lh: 78px; --rg: 22px; --d: 24px; --o: 18px; --cd: 60px; margin-top: 96px; }
+  .hp-head { margin-bottom: 48px; }
+  .hp-wrap { max-width: 980px; }
+  .hp-cta { max-width: 980px; }
+
+  .hp-ar b { font-size: 32px; }
+  .hp-lb { padding: 0 8px; }
+  /* words and figure on one line */
+  .hp-tt { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; }
+  .hp-tt i { margin-top: 0; padding: 2px 8px; background: rgba(255, 255, 255, .09); }
+  .hp-ln {
+    position: static; width: auto; height: auto; margin: 7px 0 0; overflow: visible; clip: auto; clip-path: none; white-space: normal;
+    font: 500 14.5px/1.4 var(--cy-hud, 'Chakra Petch', system-ui, sans-serif); color: #b4bccb;
+  }
+}
+
+@media (min-width: 1360px) {
+  .hp-section { --lf: 21px; }
+  .hp-ln { font-size: 15px; }
+}
