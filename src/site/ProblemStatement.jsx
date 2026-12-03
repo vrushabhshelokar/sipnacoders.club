@@ -1,8 +1,8 @@
 // Vibe-A-Thon: "Problem Statement Release" section (sits right before "Why Participate?").
-// Two buttons: View PS (shows the 5 domains under the card) and Download (saves the PDF to the phone / laptop).
+// Two buttons: View PS (shows the categories under the card) and Download (saves the PDF to the phone / laptop).
 // The section is LOCKED until you switch it on in the dashboard (Events tab -> Problem statements -> Problem statement buttons). No schedule, no countdown.
 // Edit src/data/problemStatement.js only to add the PDF path. Nothing in this file needs to change.
-// Once the buttons open, "View PS" shows / hides the "5 Domains" cards (site/PsDomains.jsx, words in data/psDomains.js) under the card.
+// Once the buttons open, "View PS" shows / hides the categories cards (site/PsDomains.jsx, words in data/psDomains.js) under the card.
 // The PDF itself is opened from the link inside that panel, and saved with Download.
 // UNLOCK ANIMATION, two looks. Both wait until the card is on screen and play once per page visit:
 //   FIRST VISIT EVER ("vault", about 3 seconds): while locked the whole card is sealed (blurred, two hazard shutters, two chains, a big padlock).
@@ -18,7 +18,7 @@ import { PS } from '../data/problemStatement';
 import { useSwitch } from './liveSettings';
 import './ProblemStatement.css';
 
-// The 5 domains are a separate download: the browser fetches them on the first click of "View PS" (which only works once the
+// The categories are a separate download: the browser fetches them on the first click of "View PS" (which only works once the
 // section has unlocked), so before the release nobody can see them on the page. The words are in data/psDomains.js.
 const PsDomains = lazy(() => import('./PsDomains'));
 
@@ -82,11 +82,11 @@ export default function ProblemStatement() {
   const unlockNow = useSwitch('psUnlockNow', PS.unlockNow);
   const count = useSwitch('psCount', PS.count);
   const hasFile = pdf.trim() !== '';
-  // manual only: View PS opens as soon as the switch is ON (the 5 domains need no PDF). Download needs the PDF link too.
+  // manual only: View PS opens as soon as the switch is ON (the categories need no PDF). Download needs the PDF link too.
   // The release time on the Timeline is just a date shown to people.
   const open = !!unlockNow;
 
-  // "View PS" opens / closes the 5 domains under the card. They are fetched on the first click.
+  // "View PS" opens / closes the categories under the card. They are fetched on the first click.
   const [domainsSeen, setDomainsSeen] = useState(false);
   const [domainsOpen, setDomainsOpen] = useState(false);
   const [glowKey, setGlowKey] = useState(0);   // goes up by one at every opening: the panel glows for 3 seconds each time
@@ -164,8 +164,8 @@ export default function ProblemStatement() {
   const note = !lit
     ? 'Locked for now. It opens as soon as the problem statements are released.'
     : hasFile
-      ? 'View PS shows the 5 domains. Download saves the PDF to your phone or laptop.'
-      : 'View PS shows the 5 domains. The PDF download is being added, check back in a few minutes.';
+      ? 'View PS shows the 3 categories. Download saves the PDF to your phone or laptop.'
+      : 'View PS shows the 3 categories. The PDF download is being added, check back in a few minutes.';
 
   if (!show) return null;
 
@@ -259,7 +259,7 @@ export default function ProblemStatement() {
         )}
       </Reveal>
 
-      {/* the 5 domains: nothing is on the page until "View PS" is clicked for the first time */}
+      {/* the categories: nothing is on the page until "View PS" is clicked for the first time */}
       {open && domainsSeen && (
         <div id="cy-psd-wrap" ref={wrapRef} className={`cy-psd-wrap${domainsOpen ? ' is-open' : ''}`} aria-hidden={!domainsOpen}>
           <div className="cy-psd-inner">

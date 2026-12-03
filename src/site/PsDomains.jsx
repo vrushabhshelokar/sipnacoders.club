@@ -1,4 +1,4 @@
-// Vibe-A-Thon: the domains of the problem statements. Sits inside the "Problem Statement Release" section, under the PDF card.
+// Vibe-A-Thon: the categories of the problem statements. Sits inside the "Problem Statement Release" section, under the PDF card.
 // It is loaded ONLY after that section has unlocked (see ProblemStatement.jsx), so nothing here is visible or downloaded before.
 // The words live in data/psDomains.js. Nothing in this file needs to change.
 //
@@ -33,9 +33,9 @@ export default function PsDomains({ pdf = '', glowKey = 0 }) {
   return (
     <div ref={root} className={`cy-psd${glow ? ' is-glow' : ''}`} aria-labelledby="cy-psd-heading">
       <Reveal className="cy-psd-head">
-        <h3 id="cy-psd-heading" className="cy-psd-h">{PS_DOMAINS.length} Domains</h3>
+        <h3 id="cy-psd-heading" className="cy-psd-h">{PS_DOMAINS.length} Categories</h3>
         <p className="cy-psd-sub">
-          Every problem statement belongs to one of these domains{total ? ` (${total} in all)` : ''}. Choose the area you want to build in.
+          Every problem statement belongs to one of these categories{total ? ` (${total} in all)` : ''}. Choose the area you want to build in.
         </p>
         {pdf ? (
           <a className="cy-psd-pdf" href={pdf} target="_blank" rel="noopener noreferrer">Open the full PDF in a new tab</a>
