@@ -57,7 +57,9 @@ export const WHY_PARTICIPATE = [
   
 ];
 
-export const EVENT_JOURNEY = [
+/* Round 2 details: the lines marked `r2 ? [...] : []` below only exist when the "Round 2 details" switch is ON
+   (dashboard -> Events tab -> Vibe-A-Thon -> Round 2). With the switch OFF the page says "Publishing soon" for Round 2. */
+export const buildJourney = (r2 = false) => [
   {
   stage: '01',
   label: 'Stage 01',
@@ -98,7 +100,7 @@ export const EVENT_JOURNEY = [
   points: [
     'The jury checks your project, live demo, and GitHub code',
     'Top 75 teams announced: 17–18 Dec 2026',
-    // 'Selected teams must pay the ₹500 Round 2 fee between 17–22 Dec 2026 (food and stay included)',
+    ...(r2 ? ['Selected teams must pay the ₹500 Round 2 fee between 17–22 Dec 2026 (food and stay included)'] : []),
   ],
 },
   {
@@ -119,12 +121,13 @@ export const EVENT_JOURNEY = [
 ],
 },
 ];
+export const EVENT_JOURNEY = buildJourney(false);   // the "switch OFF" version (the page itself uses buildJourney(switch))
 
 /* =====================================================================
    SECTION 4 — RULEBOOK CATEGORIES
    6 consolidated categories. Update TBD placeholders when confirmed.
    ===================================================================== */
-export const RULEBOOK_CATEGORIES = [
+export const buildRulebook = (r2 = false) => [
   {
     id: '01',
     tag: 'TEAM_PROTOCOLS',
@@ -164,9 +167,9 @@ export const RULEBOOK_CATEGORIES = [
     intro: 'Registration details and two-phase fee structure.',
     points: [
       'Round 1 Registration Fee: ₹200 per team (payable during initial registration, deadline: 12 December 2026).',
-      // 'Teams qualifying for the Top 75 must pay an additional ₹500 during the payment window (17–22 December 2026).',
+      ...(r2 ? ['Teams qualifying for the Top 75 must pay an additional ₹500 during the payment window (17–22 December 2026).'] : []),
       'lunch and evening meal for the entire event will be provided.',
-      // 'Total potential fee for a qualifying team is ₹700 across both phases (non-qualifying teams pay only ₹200).',
+      ...(r2 ? ['Total potential fee for a qualifying team is ₹700 across both phases (non-qualifying teams pay only ₹200).'] : []),
       'Round 2 payment instructions will be shared directly with qualified teams.',
       'All official registrations and payments must be processed solely through sipnacoders.club.',
     ],
@@ -215,6 +218,7 @@ export const RULEBOOK_CATEGORIES = [
   ],
 },
 ];
+export const RULEBOOK_CATEGORIES = buildRulebook(false);   // the "switch OFF" version (the page itself uses buildRulebook(switch))
 
 
 /* =====================================================================
