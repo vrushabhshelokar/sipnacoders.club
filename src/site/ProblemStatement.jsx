@@ -3,7 +3,7 @@
 // The section is LOCKED until you switch it on in the dashboard (Events tab -> Problem statements -> Problem statement buttons). No schedule, no countdown.
 // Edit src/data/problemStatement.js only to add the PDF path. Nothing in this file needs to change.
 // Once the buttons open, "View PS" shows / hides the categories cards (site/PsDomains.jsx, words in data/psDomains.js) under the card.
-// The PDF itself is opened from the link inside that panel, and saved with Download.
+// The PDF itself is opened from the link inside that panel, and saved straight away with Download (no page opens).
 // UNLOCK ANIMATION, two looks. Both wait until the card is on screen and play once per page visit:
 //   FIRST VISIT EVER ("vault", about 3 seconds): while locked the whole card is sealed (blurred, two hazard shutters, two chains, a big padlock).
 //     The padlock shakes, then breaks: chains snap, shutters fly apart, shockwave + sparks, the card clears up, the title glitches in,
@@ -82,6 +82,10 @@ export default function ProblemStatement() {
   const unlockNow = useSwitch('psUnlockNow', PS.unlockNow);
   const count = useSwitch('psCount', PS.count);
   const hasFile = pdf.trim() !== '';
+  // Download saves the file straight away: the download attribute does it in normal browsers, and "?dl=1" makes the server send it as an
+  // attachment (vercel.json), so it also saves inside in-app browsers (Instagram, etc.) that ignore the download attribute.
+  // Only for a file of this site (a path starting with /); a link to another website is left as it is.
+  const dlHref = /^\/(?!\/)/.test(pdf) && !/[?#]/.test(pdf) ? `${pdf}?dl=1` : pdf;
   // manual only: View PS opens as soon as the switch is ON (the categories need no PDF). Download needs the PDF link too.
   // The release time on the Timeline is just a date shown to people.
   const open = !!unlockNow;
@@ -213,7 +217,7 @@ export default function ProblemStatement() {
                 <span>{domainsOpen ? 'Hide PS' : 'View PS'}</span>
               </button>
               {hasFile ? (
-                <a className={`cy-ps-btn cy-ps-btn-main${lit ? '' : ' is-wait'}`} href={pdf} download={PS.fileName}>
+                <a className={`cy-ps-btn cy-ps-btn-main${lit ? '' : ' is-wait'}`} href={dlHref} download={PS.fileName}>
                   <DownloadIcon />
                   <span>Download</span>
                 </a>
