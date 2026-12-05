@@ -1,8 +1,8 @@
 // Vibe-A-Thon: "Problem Statement Release" section (sits right before "Why Participate?").
-// Two buttons: View PS (shows the categories under the card) and Download (saves the PDF to the phone / laptop).
+// Two buttons: Category (shows / hides the categories under the card) and Download (saves the PDF to the phone / laptop).
 // The section is LOCKED until you switch it on in the dashboard (Events tab -> Problem statements -> Problem statement buttons). No schedule, no countdown.
 // Edit src/data/problemStatement.js only to add the PDF path. Nothing in this file needs to change.
-// Once the buttons open, "View PS" shows / hides the categories cards (site/PsDomains.jsx, words in data/psDomains.js) under the card.
+// Once the buttons open, "Category" shows / hides the categories cards (site/PsDomains.jsx, words in data/psDomains.js) under the card.
 // The PDF itself is opened from the link inside that panel, and saved straight away with Download (no page opens).
 // UNLOCK ANIMATION, two looks. Both wait until the card is on screen and play once per page visit:
 //   FIRST VISIT EVER ("vault", about 3 seconds): while locked the whole card is sealed (blurred, two hazard shutters, two chains, a big padlock).
@@ -18,7 +18,7 @@ import { PS } from '../data/problemStatement';
 import { useSwitch } from './liveSettings';
 import './ProblemStatement.css';
 
-// The categories are a separate download: the browser fetches them on the first click of "View PS" (which only works once the
+// The categories are a separate download: the browser fetches them on the first click of "Category" (which only works once the
 // section has unlocked), so before the release nobody can see them on the page. The words are in data/psDomains.js.
 const PsDomains = lazy(() => import('./PsDomains'));
 
@@ -42,6 +42,7 @@ const SPARKS = Array.from({ length: 22 }, (_, i) => {
 
 const svg = { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, focusable: 'false' };
 const EyeIcon = () => (<svg {...svg}><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></svg>);
+const EyeOffIcon = () => (<svg {...svg}><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-10-8-10-8a18.5 18.5 0 0 1 5.06-5.94" /><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19" /><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" /><path d="M2 2l20 20" /></svg>);
 const DownloadIcon = () => (<svg {...svg}><path d="M12 3v12" /><path d="m7 11 5 5 5-5" /><path d="M5 21h14" /></svg>);
 // the big padlock of the card: the shackle (top loop) swings open around its left foot while the card changes from amber to mint
 const PadLock = () => (
@@ -86,11 +87,11 @@ export default function ProblemStatement() {
   // attachment (vercel.json), so it also saves inside in-app browsers (Instagram, etc.) that ignore the download attribute.
   // Only for a file of this site (a path starting with /); a link to another website is left as it is.
   const dlHref = /^\/(?!\/)/.test(pdf) && !/[?#]/.test(pdf) ? `${pdf}?dl=1` : pdf;
-  // manual only: View PS opens as soon as the switch is ON (the categories need no PDF). Download needs the PDF link too.
+  // manual only: Category opens as soon as the switch is ON (the categories need no PDF). Download needs the PDF link too.
   // The release time on the Timeline is just a date shown to people.
   const open = !!unlockNow;
 
-  // "View PS" opens / closes the categories under the card. They are fetched on the first click.
+  // "Category" opens / closes the categories under the card. They are fetched on the first click.
   const [domainsSeen, setDomainsSeen] = useState(false);
   const [domainsOpen, setDomainsOpen] = useState(false);
   const [glowKey, setGlowKey] = useState(0);   // goes up by one at every opening: the panel glows for 3 seconds each time
@@ -168,8 +169,8 @@ export default function ProblemStatement() {
   const note = !lit
     ? 'Locked for now. It opens as soon as the problem statements are released.'
     : hasFile
-      ? 'View PS shows the 3 categories. Download saves the PDF to your phone or laptop.'
-      : 'View PS shows the 3 categories. The PDF download is being added, check back in a few minutes.';
+      ? 'Tap Category to see the 3 categories. Download saves the PDF to your phone or laptop.'
+      : 'Tap Category to see the 3 categories. The PDF download is being added, check back in a few minutes.';
 
   if (!show) return null;
 
@@ -211,10 +212,11 @@ export default function ProblemStatement() {
                 className={`cy-ps-btn cy-ps-btn-ghost${lit ? '' : ' is-wait'}`}
                 aria-expanded={domainsOpen}
                 aria-controls="cy-psd-wrap"
+                aria-label={domainsOpen ? 'Hide Category' : 'Show Category'}
                 onClick={toggleDomains}
               >
-                <EyeIcon />
-                <span>{domainsOpen ? 'Hide PS' : 'View PS'}</span>
+                {domainsOpen ? <EyeOffIcon /> : <EyeIcon />}
+                <span>Category</span>
               </button>
               {hasFile ? (
                 <a className={`cy-ps-btn cy-ps-btn-main${lit ? '' : ' is-wait'}`} href={dlHref} download={PS.fileName}>
@@ -232,7 +234,7 @@ export default function ProblemStatement() {
             <>
               <button type="button" className="cy-ps-btn cy-ps-btn-ghost" disabled>
                 <EyeIcon />
-                <span>View PS</span>
+                <span>Category</span>
               </button>
               <button type="button" className="cy-ps-btn cy-ps-btn-main" disabled>
                 <DownloadIcon />
@@ -263,7 +265,7 @@ export default function ProblemStatement() {
         )}
       </Reveal>
 
-      {/* the categories: nothing is on the page until "View PS" is clicked for the first time */}
+      {/* the categories: nothing is on the page until "Category" is clicked for the first time */}
       {open && domainsSeen && (
         <div id="cy-psd-wrap" ref={wrapRef} className={`cy-psd-wrap${domainsOpen ? ' is-open' : ''}`} aria-hidden={!domainsOpen}>
           <div className="cy-psd-inner">
