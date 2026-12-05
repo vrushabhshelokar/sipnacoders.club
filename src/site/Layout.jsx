@@ -31,6 +31,11 @@ const TITLES = {
   '/admin/visitor-analytics': 'Admin Visitor Analytics',
 };
 const FOOTER_LINKS = [...NAV, { to: '/upcoming', label: 'Upcoming' }];
+// The note in the footer of every page (so it covers all events: past, present and future). Change the words here.
+const FOOTER_NOTE = {
+  title: 'Event dates may change.',
+  text: 'This applies to all Sipna Coders Club events, past, present and future. The club\'s decision on any change is final and accepted by all.',
+};
 
 
 
@@ -124,6 +129,7 @@ export default function Layout({ children }) {
               <a href={`mailto:${LINKS.email}`} aria-label="Email"><Icon.Mail size={18} /></a>
             </div>
           </div>
+          <p className="s-footer-note"><b>{FOOTER_NOTE.title}</b> {FOOTER_NOTE.text}</p>
           <div className="s-footer-bottom">
             <span>&copy; {new Date().getFullYear()} Sipna Coders Club &middot; Sipna COET</span>
             <span>Dev: <b>Vrushabh Shelokar</b>, <b>Ashay Deshpande</b></span>
