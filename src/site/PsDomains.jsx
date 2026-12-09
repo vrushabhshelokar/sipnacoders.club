@@ -35,7 +35,7 @@ export default function PsDomains({ pdf = '', glowKey = 0 }) {
       <Reveal className="cy-psd-head">
         <h3 id="cy-psd-heading" className="cy-psd-h">{PS_DOMAINS.length} Categories</h3>
         <p className="cy-psd-sub">
-          Every problem statement belongs to one of these categories{total ? ` (${total} in all)` : ''}. Choose the area you want to build in.
+          Pick 1 of {total} curated problem statements across 3 domains, or submit your own under the newly unlocked Open Innovation category.
         </p>
         {pdf ? (
           <a className="cy-psd-pdf" href={pdf} target="_blank" rel="noopener noreferrer">Open the full PDF in a new tab</a>
@@ -47,7 +47,12 @@ export default function PsDomains({ pdf = '', glowKey = 0 }) {
           <Reveal as="li" key={d.name} delay={Math.min(i, 4) * 70} className="cy-psd-card">
             <div className="cy-psd-top">
               <span className="cy-psd-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <span className="cy-psd-count" aria-label={`${d.count} problem statement${d.count === 1 ? '' : 's'}`}>{d.count} PS</span>
+              <span
+                className={`cy-psd-count${d.badge ? ' is-new' : ''}`}
+                aria-label={d.badge ? d.badge : `${d.count} problem statement${d.count === 1 ? '' : 's'}`}
+              >
+                {d.badge || `${d.count} PS`}
+              </span>
             </div>
             <h4 className="cy-psd-name">{d.name}</h4>
             <p className="cy-psd-focus"><span>Focus</span> {d.focus}</p>

@@ -167,10 +167,10 @@ export default function ProblemStatement() {
   const state = lit ? 'live' : 'locked';
   const chip = lit ? 'Released' : 'Locked';
   const note = !lit
-    ? 'Locked for now. It opens as soon as the problem statements are released.'
+    ? 'Locked for now. Opens as soon as the problem statements are released — including the newly unlocked Open Innovation category.'
     : hasFile
-      ? 'Tap Category to see the 3 categories. Download saves the PDF to your phone or laptop.'
-      : 'Tap Category to see the 3 categories. The PDF download is being added, check back in a few minutes.';
+      ? 'New category unlocked: Open Innovation. Tap Category to see all 4 categories, or Download the PDF.'
+      : 'New category unlocked: Open Innovation. Tap Category to see all 4 categories; the PDF download is being added.';
 
   if (!show) return null;
 
@@ -182,7 +182,7 @@ export default function ProblemStatement() {
           Problem Statement Release
         </h2>
         <p className="cy-why-sub">
-          {count} problem statements, one PDF. Read them all, pick exactly one, build it with AI tools and deploy it.
+          {count} problem statements, one PDF — plus a new category unlock: Open Innovation. Pick 1 of {count} or submit your own Open Innovation PS, build with AI and deploy it.
         </p>
       </Reveal>
 
@@ -195,12 +195,13 @@ export default function ProblemStatement() {
               {scramble || chip}
             </span>
           </div>
-          <h3 className="cy-ps-title">{count} Problem Statements</h3>
+          <h3 className="cy-ps-title">{count} Problem Statements + Open Innovation</h3>
           <p className="cy-ps-note" role="status">{note}</p>
           <ul className="cy-ps-meta" aria-label="About the file">
             <li>PDF</li>
             <li>Round 1</li>
             <li>Pick 1 of {count}</li>
+            <li className="is-new">New Category: Open Innovation</li>
           </ul>
         </div>
 

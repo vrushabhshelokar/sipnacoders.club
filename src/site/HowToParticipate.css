@@ -6,15 +6,15 @@
 
 .hp-section {
   /* sizes: phone first, the laptop block at the bottom makes them bigger */
-  --ah: 36px;      /* arrow height = thickness of the turn */
-  --lg: 8px;       /* space between an arrow and its words */
-  --lf: clamp(15px, 4.2vw, 18px);   /* size of the words: grows with the phone width, the longest word always fits its arrow */
-  --ff: calc(var(--lf) * .9);       /* size of the small figure (Pay 200, 75, 12 hr ...) */
-  --lh: calc(var(--lf) * 2.3 + 2px);   /* height kept for the words (two lines) */
-  --rg: 16px;      /* space between rows */
-  --d: 12px;       /* depth of the arrow point and notch */
-  --o: 8px;        /* how far an arrow reaches into the next one (d - o = gap between arrows) */
-  --cd: 40px;      /* round icon on a turn */
+  --ah: 32px;      /* arrow height = thickness of the turn */
+  --lg: 6px;       /* space between an arrow and its words */
+  --lf: clamp(12px, 3.3vw, 17px);   /* size of the words: grows with the phone width, the longest word always fits its arrow */
+  --ff: calc(var(--lf) * .88);       /* size of the small figure (Pay 200, 75, 12 hr ...) */
+  --lh: calc(var(--lf) * 3.4 + 6px);   /* height kept for the words (up to 2 title lines + badge) */
+  --rg: 14px;      /* space between rows */
+  --d: 10px;       /* depth of the arrow point and notch */
+  --o: 7px;        /* how far an arrow reaches into the next one (d - o = gap between arrows) */
+  --cd: 34px;      /* round icon on a turn */
   --R: calc((var(--ah) * 2 + var(--lg) + var(--lh) + var(--rg)) / 2);   /* radius of a turn */
   --pitch: calc(var(--ah) + var(--lg) + var(--lh) + var(--rg));         /* distance from one row to the next */
 
@@ -68,7 +68,9 @@
 .hp-route {
   position: relative; z-index: 1;
   list-style: none; margin: 0; padding: 0 var(--R);
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--rg);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: calc(var(--ah) + var(--lg) + var(--lh));
+  row-gap: var(--rg);
 }
 
 .hp-step { --a: #7cf2d4; --ink: #04140a; text-align: center; min-width: 0; }
@@ -80,7 +82,7 @@
 .hp-ar { display: block; height: var(--ah); width: calc(100% + var(--o)); margin-right: calc(-1 * var(--o)); }
 .hp-ar b {
   display: grid; place-items: center; width: 100%; height: 100%;
-  font: 400 24px/1 var(--cy-disp, 'Anton', sans-serif); letter-spacing: .03em;
+  font: 400 20px/1 var(--cy-disp, 'Anton', sans-serif); letter-spacing: .03em;
   color: var(--ink); background: var(--a);
   clip-path: var(--cp-r);
 }
@@ -96,7 +98,7 @@
 .hp-step:nth-child(7) .hp-ar b { clip-path: var(--cp-r-fl); }
 
 /* the words under an arrow */
-.hp-lb { margin-top: var(--lg); min-height: var(--lh); }
+.hp-lb { margin-top: var(--lg); height: var(--lh); overflow-wrap: break-word; padding: 0 2px; }
 .hp-tt b { display: block; font: 600 var(--lf)/1.15 var(--cy-hud, 'Chakra Petch', system-ui, sans-serif); color: var(--a); }
 .hp-tt i { display: block; margin-top: 2px; font: 700 var(--ff)/1.15 var(--cy-hud, 'Chakra Petch', system-ui, sans-serif); font-style: normal; letter-spacing: .02em; color: #fff; }
 .hp-step:nth-child(9) .hp-tt b { font-size: calc(var(--lf) * 1.12); }
@@ -145,7 +147,7 @@
 
 /* ---------- bigger phones and tablets ---------- */
 @media (min-width: 640px) {
-  .hp-section { --ah: 46px; --lg: 10px; --lf: 18px; --ff: 16px; --lh: 44px; --rg: 18px; --d: 15px; --o: 10px; --cd: 54px; margin-top: 84px; }
+  .hp-section { --ah: 46px; --lg: 10px; --lf: 18px; --ff: 15px; --lh: 68px; --rg: 18px; --d: 15px; --o: 10px; --cd: 54px; margin-top: 84px; }
   .hp-head { margin-bottom: 36px; }
   .hp-wrap { max-width: 660px; }
   .hp-ar b { font-size: 28px; }
@@ -154,23 +156,23 @@
 
 /* ---------- desktop / laptop: same snake, bigger, plus one sentence under the words ---------- */
 @media (min-width: 1024px) {
-  .hp-section { --ah: 64px; --lg: 12px; --lf: 20px; --ff: 15px; --lh: 78px; --rg: 22px; --d: 24px; --o: 18px; --cd: 60px; margin-top: 96px; }
+  .hp-section { --ah: 56px; --lg: 10px; --lf: 18px; --ff: 13px; --lh: 96px; --rg: 20px; --d: 22px; --o: 16px; --cd: 56px; margin-top: 96px; }
   .hp-head { margin-bottom: 48px; }
-  .hp-wrap { max-width: 980px; }
-  .hp-cta { max-width: 980px; }
+  .hp-wrap { max-width: 1080px; }
+  .hp-cta { max-width: 1080px; }
 
-  .hp-ar b { font-size: 32px; }
-  .hp-lb { padding: 0 8px; }
+  .hp-ar b { font-size: 30px; }
+  .hp-lb { padding: 0 6px; }
   /* words and figure on one line */
-  .hp-tt { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; }
-  .hp-tt i { margin-top: 0; padding: 2px 8px; background: rgba(255, 255, 255, .09); }
+  .hp-tt { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 7px; }
+  .hp-tt i { margin-top: 0; padding: 2px 7px; background: rgba(255, 255, 255, .09); }
   .hp-ln {
-    position: static; width: auto; height: auto; margin: 7px 0 0; overflow: visible; clip: auto; clip-path: none; white-space: normal;
-    font: 500 14.5px/1.4 var(--cy-hud, 'Chakra Petch', system-ui, sans-serif); color: #b4bccb;
+    position: static; width: auto; height: auto; margin: 6px 0 0; overflow: visible; clip: auto; clip-path: none; white-space: normal;
+    font: 500 13.5px/1.38 var(--cy-hud, 'Chakra Petch', system-ui, sans-serif); color: #b4bccb;
   }
 }
 
 @media (min-width: 1360px) {
-  .hp-section { --lf: 21px; }
-  .hp-ln { font-size: 15px; }
+  .hp-section { --lf: 19px; --ff: 14px; --lh: 100px; }
+  .hp-ln { font-size: 14.25px; }
 }

@@ -1,5 +1,5 @@
-// The 3 Vibe-A-Thon categories (shown under the Problem Statement Release card, site/PsDomains.jsx).
-// They are the same 3 categories as in the Round 1 PDF (public/ps-vibeathon-r1-xxxxxxxxxx.pdf).
+// The Vibe-A-Thon categories (shown under the Problem Statement Release card, site/PsDomains.jsx).
+// 3 curated categories from the Round 1 PDF (10 problem statements) + the newly unlocked Open Innovation category.
 //
 // PRIVATE UNTIL RELEASE: this file is not part of the normal page download. The browser fetches it only after the problem
 // statement section has unlocked (the dashboard switch is Open). Before that nobody sees these words on the page.
@@ -22,5 +22,11 @@ export const PS_DOMAINS = [
     name: 'Health, Food & Market Intelligence',
     count: 4,
     focus: 'Health reports, surplus food, store inventory and crop prices turned into clear decisions.',
+  },
+  {
+    name: 'Open Innovation',
+    count: 0,
+    badge: 'New · Unlocked',
+    focus: 'Pitch and build your own original problem statement with a working frontend, 1 AI feature and live deployment.',
   },
 ];

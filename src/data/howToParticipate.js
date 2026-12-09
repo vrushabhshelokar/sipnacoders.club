@@ -36,15 +36,15 @@ export const HP_TURNS = [
 ];
 
 const STEPS = [
-  { phase: 'r1', fig: `Pay\u00A0${FEE}`, text: 'Register', line: 'Click Register, fill the form and pay the fee.' },
-  { phase: 'r1', fig: '', text: 'Select PS', line: 'Pick one problem statement from the categories.' },
-  { phase: 'r1', fig: '', text: 'Submit link', line: 'Share your submission link with your team leader.' },
-  { phase: 'sl', fig: '75', text: 'Shortlist', line: 'The jury picks the top 75 teams for Round 2.' },
-  { phase: 'r2', fig: '12 hr', text: 'Online', line: 'Build for 12 hours online, from anywhere.' },
-  { phase: 'r2', fig: '6 hr', text: 'Offline', line: 'Build for 6 hours at Sipna COET, Amravati.' },
-  { phase: 'r2', fig: '', text: 'Code freeze', line: 'Stop coding. No changes after the deadline.' },
-  { phase: 'fin', fig: '', text: 'Final', line: 'Present your project live to the judges.' },
-  { phase: 'fin', fig: '', text: 'Winner', line: 'Top 3 teams share ₹50,000+ in cash prizes.' },
+  { phase: 'r1', fig: `Pay\u00A0${FEE}`, text: 'Register', line: 'Fill the form, pay the team fee, and get the Round 1 submission link.' },
+  { phase: 'r1', fig: '1 PS', text: 'Your PS', line: 'Pick 1 of 10 problem statements or submit your own Open Innovation PS.' },
+  { phase: 'r1', fig: 'No PPT', text: 'Deploy & submit', line: 'Build a working frontend with 1 AI feature and submit your PS + Vercel & GitHub links.' },
+  { phase: 'sl', fig: '75', text: 'Shortlist', line: 'The jury selects the Top 75 teams for Round 2.' },
+  { phase: 'r2', fig: '12 hr', text: 'Online', line: 'Expand into a full-stack app during the 12-hour online sprint (24 Dec).' },
+  { phase: 'r2', fig: '6 hr', text: 'Offline', line: 'Report at 9 AM on 26 Dec at Sipna COET, Amravati for the 6-hour finale.' },
+  { phase: 'r2', fig: '', text: 'Code freeze', line: 'Stop coding at freeze time. No commits allowed after the deadline.' },
+  { phase: 'fin', fig: '', text: 'Final', line: 'Demo your live app to judges at your desk (2 evaluations, no stage demo).' },
+  { phase: 'fin', fig: '', text: 'Winner', line: 'Top 3 teams share ₹50,000+ in cash prizes and trophies.' },
 ];
 
 // number every step once, here (not while the page draws): 01..09

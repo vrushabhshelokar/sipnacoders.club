@@ -136,10 +136,8 @@ export const buildRulebook = (r2 = false) => [
     intro: 'Form your squad. Know the rules before you register.',
     points: [
       'Team size: 1 to 4 members per team (including the Team Leader). Solo participation is fully permitted.',
-      'Every team must designate a Team Leader responsible for all official communications.',
       'Cross-college teams are permitted.',
-      'All members must be currently enrolled students at an accredited institution at the time of registration.',
-      'Duplicate registrations or misrepresentation of team details results in immediate disqualification.',
+      
     ],
   },
   {
@@ -149,14 +147,9 @@ export const buildRulebook = (r2 = false) => [
   icon: 'GitBranch',
   intro: 'Two rounds. Three stages. One evolving challenge.',
   points: [
-    'Round 1 (Online Qualifier): Build and deploy the initial 25% frontend module of one selected problem statement using AI-assisted tools.',
+    'Round 1 (Online Qualifier): Build and deploy the initial 25% frontend module of one selected problem statement using AI-assisted tools. also submit',
     'Round 1 submission requires a live Vercel deployment URL and a public GitHub repository with a README Vibe Log.',
-    'Round 1 registration & submission deadline: 12 December 2026.',
-    'Top 75 qualifying teams announced: 17–18 December 2026.',
-    'Round 2A (12-Hour Online Build): Teams receive the next 50% of the problem statement and expand their existing projects.',
-    'Round 2B (6-Hour Offline Build): Teams receive the final 25% of the problem statement and complete their solutions at Sipna COET, Amravati.',
     'The hybrid finale combines 12 hours of online development and 6 hours of offline development.',
-    'Final project presentations and prize distribution: 26 December 2026.'
   ],
 },
   {
@@ -175,20 +168,20 @@ export const buildRulebook = (r2 = false) => [
     ],
   },
   {
-  id: '04',
-  tag: 'PROJECT_SPECS',
-  title: 'Project & Submission',
-  icon: 'Terminal',
-  intro: 'Project requirements and submission guidelines.',
-  points: [
-    'Choose exactly one of the 10 Round 1 problem statements.',
-    'AI-assisted development tools are permitted.',
-    'Include at least one functional AI feature.',
-    'Deploy your project on Vercel.',
-    'Submit a public GitHub repository with a Vibe Log in README.md.',
-    'Round 1 submissions close on 12 December 2026 at 11:59 PM.',
-  ],
-},
+    id: '04',
+    tag: 'PROJECT_SPECS',
+    title: 'Project & Submission',
+    icon: 'Terminal',
+    intro: 'Project requirements and submission guidelines.',
+    points: [
+      'Choose 1 of the 10 Round 1 problem statements, or submit your own Open Innovation problem statement.',
+      'AI-assisted development tools are permitted.',
+      'Include at least one functional AI feature.',
+      'Deploy your project on Vercel.',
+      'Submit a public GitHub repository with a Vibe Log in README.md.',
+      'Round 1 submissions close on 12 December 2026 at 11:59 PM.',
+    ],
+  },
   {
     id: '05',
     tag: 'EVAL_MATRIX',

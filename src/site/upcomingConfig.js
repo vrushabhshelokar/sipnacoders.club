@@ -70,7 +70,7 @@ export const FLOW = {
     name: 'The Online Vibe-Coding Qualifier',
     intro: 'No PPT qualifier. Build one real module with AI tools, deploy it live and send it in.',
     steps: [
-      { title: 'The 20% Challenge', desc: 'Pick 1 of the 10 released problem statements. Each one is the core 20% frontend module of a real-world system.' },
+      { title: 'The 25% Challenge', desc: 'Pick 1 of the 10 released problem statements. Each one is the core 25% frontend module of a real-world system, your, (Own Problem Statement) ' },
       { title: 'Vibe-code your interface', desc: 'Build it with modern AI tools.', tools: ['Cursor', 'v0.dev', 'Bolt.new', 'Claude', 'ChatGPT'] },
       {
         title: 'Add an AI action trigger',

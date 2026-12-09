@@ -159,8 +159,8 @@ export default function HackathonTeaser() {
           <WhatsAppJoin />
           <HowToParticipate />
           <ProblemStatement />
-          <WhyParticipate />
-          <EventJourney />
+          {/* <WhyParticipate /> */}
+          {/* <EventJourney /> */}
           <RuleBook />
           <PrizePool />
           <EventSchedule />
