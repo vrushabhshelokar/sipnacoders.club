@@ -99,7 +99,7 @@ export const pastEvents = [
     id: 'vibe-a-thon',
     title: 'Vibe-A-Thon',
     category: 'Hackathon',
-    date: '26–27 DEC 2026',
+    date: '26 DEC 2026',
     sortDate: '2026-12-26',
     description: 'Our 18-hour AI build-a-thon, with an online round and an on-campus finale.',
     images: [],

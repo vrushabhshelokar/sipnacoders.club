@@ -77,11 +77,11 @@ export default defineConfig(({ mode }) => {
     base: '/',
 
     server: {
-      host: true,
-      allowedHosts: [
-        '.trycloudflare.com',
-        'sipnacoders.club',
-      ],
+        host: true,
+        allowedHosts: [
+          '.trycloudflare.com',
+          'sipnacoders.club',
+        ],
     },
 
     // ✅ Vite will now recognize .lottie files as assets

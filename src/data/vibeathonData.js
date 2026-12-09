@@ -396,7 +396,7 @@ export const EVENT_SCHEDULE = [
     phase: 'ROUND 1',
     milestone: 'Round 1 Registration & Submission Deadline',
     time: '11:59 PM',
-    date: '10 Dec 2026',
+    date: '12 Dec 2026',
     desc: 'Final deadline for Round 1 registration (₹200/team) and submission of GitHub repo & live Vercel URL.',
     accent: '#ff5468',
     accentRgb: '255, 84, 104',
