@@ -37,6 +37,18 @@
 .s-uf-scan i:nth-child(3) { animation-delay: .4s; }
 .s-uf.is-found .s-uf-t { animation: s-uf-in .5s var(--ease, cubic-bezier(.2, .8, .2, 1)) both; }
 /* View: a solid light button, the clear thing to tap */
+/* "Sponsorship inquiry": a slim gold link under the alert strip, opens the Sponsorship section of the Vibe-A-Thon page */
+.s-uf-sp {
+  display: flex; width: fit-content; align-items: center; gap: 8px; max-width: 100%; margin-top: 10px; padding: 8px 14px 8px 16px; border-radius: 999px;   /* its own line under the strip */
+  font: 600 13px/1.25 var(--mono, ui-monospace, monospace); color: #ffe9a8; text-decoration: none;
+  background: rgba(251, 188, 5, .10); border: 1.5px solid rgba(251, 188, 5, .5);
+  transition: background .2s, border-color .2s, gap .2s, transform .2s;
+  animation: s-uf-in .5s .18s var(--ease, cubic-bezier(.2, .8, .2, 1)) both;
+}
+.s-hero .s-hero-copy > .s-uf-sp { align-self: flex-start; }
+.s-uf-sp:hover { background: rgba(251, 188, 5, .2); border-color: #fbbc05; gap: 11px; }
+.s-uf-sp:active { transform: scale(.97); }
+.s-uf-sp:focus-visible { outline: 2px solid #fbbc05; outline-offset: 2px; }
 .s-uf-go { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: #1b0a29; padding: 6px 13px; border-radius: 999px; background: #f3e6fd; transition: background .2s, gap .2s, transform .2s; animation: s-uf-in .5s .12s var(--ease, cubic-bezier(.2, .8, .2, 1)) both; }
 .s-uf-go:hover { background: #fff; gap: 8px; }
 .s-uf-go:active { transform: scale(.96); }
@@ -61,9 +73,12 @@
   .s-uf-t { flex: 1 1 auto; min-width: 0; text-wrap: balance; }
   .s-uf-ttl { font-size: 14.5px; }
   .s-uf-go { flex: none; min-height: 38px; padding: 0 15px; font-size: 13.5px; }
+  /* phone: as wide as the alert card above it, easy to tap */
+  .s-uf-sp { display: flex; justify-content: space-between; width: 100%; box-sizing: border-box; min-height: 44px; border-radius: 18px; font-size: 14px; }
+  .s-hero .s-hero-copy > .s-uf-sp { align-self: stretch; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .s-hero .s-btn.has-found, .s-uf-count::after, .s-uf-new, .s-uf-dot, .s-uf-scan i, .s-uf.is-found .s-uf-t, .s-uf-go { animation: none !important; }
+  .s-hero .s-btn.has-found, .s-uf-count::after, .s-uf-new, .s-uf-dot, .s-uf-scan i, .s-uf.is-found .s-uf-t, .s-uf-go, .s-uf-sp { animation: none !important; }
   .s-uf-count::after { display: none; }
   /* no pulsing: the strip just stays lit for those 3 seconds */
   .s-uf.is-glow { animation: none; box-shadow: 0 0 0 4px rgba(199, 146, 234, .14), 0 0 26px rgba(199, 146, 234, .7); }

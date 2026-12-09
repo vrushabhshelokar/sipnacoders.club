@@ -1,0 +1,78 @@
+/* The 3D Vibe-A-Thon logo at the top of the Upcoming card (see HeroLogo.jsx). Phone first. */
+.hl-h { margin: 12px 0 0; font: inherit; }
+.cy-main > .hl-h { order: 2; }                       /* on the phone the card is a flex column and puts things in `order`: the logo goes where the lettering was */
+.hl {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%;
+  position: relative; display: block;
+  width: calc(100% + 22px); margin: 0 -11px;      /* a little wider than the text column: the sticker has an empty rim */
+  aspect-ratio: 900 / 300;                         /* a banner of another shape is fine too: the picture sets its own height below */
+  perspective: 900px; perspective-origin: 50% 40%;
+  touch-action: pan-y;                             /* up / down still scrolls the page; a sideways drag tilts the logo */
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0;
+}
+.hl.is-sticker { aspect-ratio: 900 / 216; }         /* the sticker has 56px of empty space above the paper and 47px below: trim most of it */
+.hl.is-ready { opacity: 1; }
+
+.hl-glow {
+  position: absolute; inset: 6% 2% 4%; z-index: 0; pointer-events: none;
+  background: radial-gradient(60% 70% at 30% 55%, rgba(124, 242, 212, .34), transparent 70%), radial-gradient(55% 65% at 78% 45%, rgba(219, 58, 77, .30), transparent 72%);
+  filter: blur(26px); transform: translateZ(-40px) scale(1.06); opacity: .75;
+}
+.hl-float, .hl-stage { position: absolute; inset: 0; transform-style: preserve-3d; }
+.hl-stage {
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .55s cubic-bezier(.2, .8, .2, 1);
+  will-change: transform;
+}
+.hl.is-live .hl-stage { transition: transform .12s linear; }
+
+.hl-layer {
+  position: absolute; left: 0; width: 100%; height: auto; max-width: none;
+  top: 0; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none;
+}
+.hl.is-sticker .hl-layer { top: -24%; }              /* 56px of 300 is 19%: lift the picture so the paper sits at the top of the box */
+.hl-front { transform: translateZ(2px); filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .55)); }
+.hl-depth {
+  transform: translateZ(calc(var(--i) * -6px));      /* each copy a little deeper: 10 copies = a slab about 60px thick */
+  filter: brightness(calc(1.02 - var(--i) * .085)) saturate(.5);   /* the copy right behind the logo is light (a paper edge), the deepest fade into the dark */
+}
+.hl-depth:nth-of-type(-n + 2) { filter: brightness(.6) sepia(1) hue-rotate(120deg) saturate(4) drop-shadow(0 0 7px rgba(124, 242, 212, .6)); }   /* the back two: a mint edge glow */
+
+/* foil glint: a mint band sweeps across the logo by itself every few seconds, and a soft spot follows the pointer.
+   Both are clipped to the logo's own shape. */
+.hl-shine {
+  position: absolute; left: 0; width: 100%; top: 0; height: 100%; pointer-events: none;
+  transform: translateZ(4px);
+  background:
+    linear-gradient(105deg, transparent 40%, rgba(124, 242, 212, .0) 43%, rgba(150, 255, 228, .62) 50%, rgba(124, 242, 212, .0) 57%, transparent 60%) 130% 0 / 260% 100% no-repeat,
+    radial-gradient(36% 58% at var(--gx) var(--gy), rgba(124, 242, 212, .26), rgba(124, 242, 212, 0) 70%) 0 0 / 100% 100% no-repeat;
+  -webkit-mask-image: var(--hl-url); mask-image: var(--hl-url);
+  -webkit-mask-size: 100% auto; mask-size: 100% auto; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0; mask-position: 0 0;
+}
+.hl.is-sticker .hl-shine { top: -24%; height: 129%; }
+
+/* the one entrance: the logo flips up from the floor and settles, then it starts to float */
+.hl.is-in .hl-float { animation: hl-in 1s cubic-bezier(.2, .9, .25, 1) both, hl-float 6s ease-in-out 1s infinite; }
+.hl.is-in .hl-shine { animation: hl-sweep 4.8s ease-in-out 1.2s infinite; }
+.hl.is-in .hl-glow { animation: hl-glow 5s ease-in-out 1s infinite alternate; }
+@keyframes hl-in { from { opacity: 0; transform: translateY(26px) rotateX(-62deg) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes hl-float {
+  0%, 100% { transform: translateY(0) rotateY(-17deg) rotateX(3deg) rotateZ(-.7deg); }
+  25% { transform: translateY(-5px) rotateY(0deg) rotateX(-2deg) rotateZ(0deg); }
+  50% { transform: translateY(-9px) rotateY(17deg) rotateX(3deg) rotateZ(.7deg); }
+  75% { transform: translateY(-4px) rotateY(0deg) rotateX(-2deg) rotateZ(0deg); }
+}
+@keyframes hl-sweep { 0%, 45% { background-position: 130% 0, 0 0; } 100% { background-position: -30% 0, 0 0; } }
+@keyframes hl-glow { from { opacity: .5; } to { opacity: .9; } }
+/* the float never stops: it moves by itself, and the mouse / finger only adds a little tilt on top (.hl-stage) */
+
+@media (min-width: 768px) {
+  .hl { width: min(100%, 620px); margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hl, .hl .hl-float, .hl .hl-shine, .hl .hl-glow { animation: none !important; }
+  .hl-float { transform: rotateY(-8deg) rotateX(2deg); }
+  .hl-stage { transition: none; }
+}

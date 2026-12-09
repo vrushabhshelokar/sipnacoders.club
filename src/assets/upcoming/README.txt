@@ -6,6 +6,8 @@ To change the poster everywhere: replace hackathon.webp with the new picture (sa
 Do not keep old posters in this folder: every hackathon.* / hackathon1.* ... file is shown (several = a slideshow in the popup and card,
 and the Register page uses the first one).
 A banner uploaded in the admin dashboard (Upcoming event tab) wins over this file, so keep that tab empty to use this poster.
+The same picture is also the big logo at the top of the Upcoming card, in 3D (it tilts with the mouse, sways on a phone, a sideways drag tilts it).
+It replaces the big VIBE-A-THON lettering as soon as the event has a name and this poster exists; no poster = the lettering stays. (site/HeroLogo.jsx)
 
 UPCOMING EVENT POSTERS
 ======================

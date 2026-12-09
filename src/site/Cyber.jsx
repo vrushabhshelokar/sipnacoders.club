@@ -8,6 +8,9 @@ import { FieldValue, Actions } from './teaserCore';
 import PosterStage from './PosterStage';
 import { Actions as PopupActions, Desc, Logo, Shell } from './popupParts';
 import { useInView } from './ui';
+import HeroLogo from './HeroLogo';
+import { usePosters } from './posters';
+import { bannerUrls } from './eventLive';
 import './Cyber.css';
 
 const MINT = '#7CF2D4';
@@ -228,6 +231,9 @@ export function CyberCard({ t }) {
   const { pathname } = useLocation();
   // /upcoming with a named event has no PageHead, so this card title is the page's one <h1> (everywhere else it stays <h2>)
   const asH1 = !!t.name && pathname.replace(/\/+$/, '') === '/upcoming';
+  // the event's logo (the poster) replaces the big lettering once the event has a name and a poster; no poster = the lettering stays
+  const logo = usePosters()[0] || '';
+  const stickerLook = bannerUrls().length === 0;   // the sticker in src/assets/upcoming has an empty rim that is trimmed; a banner from the dashboard is shown whole
   return (
     <article ref={ref} className={`cy t-${t.type} is-${t.phase} ${seen ? 'is-in' : ''}`} aria-label={t.label}>
       <div className="cy-bg" aria-hidden="true">
@@ -240,7 +246,9 @@ export function CyberCard({ t }) {
       <div className="cy-grid">
         <div className="cy-main">
           <span className="cy-flag"><Stripes />{copy.flag}</span>
-          <CyTitle as={asH1 ? 'h1' : 'h2'} text={name} />
+          {t.name && logo
+            ? <HeroLogo src={logo} name={name} as={asH1 ? 'h1' : 'h2'} seen={seen} sticker={stickerLook} fallback={<CyTitle as={asH1 ? 'h1' : 'h2'} text={name} />} />
+            : <CyTitle as={asH1 ? 'h1' : 'h2'} text={name} />}
           <p className="cy-lede"><span>{copy.lede}</span></p>
           <p className="cy-desc">{copy.desc}</p>
 

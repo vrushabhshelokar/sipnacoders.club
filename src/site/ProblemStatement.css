@@ -385,7 +385,7 @@
 }
 @keyframes cy-ps-shine { to { transform: translateX(120%); } }
 
-/* the 5 domains slide open under the card when "View PS" is clicked (the cards themselves are styled in PsDomains.css) */
+/* the categories slide open under the card when "View PS" is clicked (the cards themselves are styled in PsDomains.css) */
 .cy-psd-wrap {
   display: grid;
   grid-template-rows: 0fr;

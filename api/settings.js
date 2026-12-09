@@ -5,7 +5,7 @@
 import { KEYS, getRedisClient, parseStoredSettings } from '../api-lib/shared.js';
 import { materialize, parseSchedule } from '../api-lib/control.js';
 
-const DEFAULT_PS_PDF = '/ps-vibeathon-r1-61aeb47606.pdf';   // the Round 1 problem statements PDF (public/ folder). The admin PDF link box overrides it.
+const DEFAULT_PS_PDF = '/ps-vibeathon-r1-17f5a06d45.pdf';   // the Round 1 problem statements PDF, sorted by category (public/ folder). The admin PDF link box overrides it.
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {

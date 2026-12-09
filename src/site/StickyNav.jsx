@@ -8,6 +8,7 @@ import './StickyNav.css';
 
 const NAV_ITEMS = [
   { id: 'upcoming', label: 'Overview' },
+  { id: 'how-to-participate', label: 'How to Join' },
   { id: 'problem-statement', label: 'PS Release' },
   { id: 'why-participate', label: 'Why Join' },
   { id: 'event-journey', label: 'Journey' },

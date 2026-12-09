@@ -532,6 +532,10 @@ a.s-contact:hover { transform: translateY(-3px); border-color: var(--border-2); 
 .s-footer-social a:hover { color: #fff; border-color: var(--border-2); transform: translateY(-2px); }
 .s-footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); }
 .s-footer-bottom b { color: var(--text-2); font-weight: 600; }
+/* the note above the copyright line: event dates may change, the club's decision is final */
+.s-footer-note { margin: 36px 0 0; padding: 14px 18px; border-left: 3px solid var(--blue, #4c8dff); border-radius: 0 12px 12px 0; background: rgba(255, 255, 255, .04); font-size: 14.5px; line-height: 1.6; color: var(--text-2); text-wrap: pretty; }
+.s-footer-note b { color: #fff; font-weight: 600; }
+.s-footer-note + .s-footer-bottom { margin-top: 28px; }
 
 /* ---------- admin analytics dashboard ---------- */
 .s-analytics-wrap { padding: 120px 0 80px; min-height: 80vh; }

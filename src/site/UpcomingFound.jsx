@@ -6,7 +6,8 @@ import { Icon } from './Icons';
 import { useIntroDone } from './ui';
 import { useUpcoming } from './events';
 import { hasDetailsNow, isTeaserLive } from './teaserCore';
-import { eventName } from './eventLive';
+import { eventName, eventType } from './eventLive';
+import { SPONSOR_ID } from '../data/sponsorship';
 import './UpcomingFound.css';
 
 const reduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -52,7 +53,9 @@ function scrollToSection(id, tries = 50) {
 const plainClick = (e) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
 
 /* the line under the hero buttons: "scanning…" first, then "Vibe-A-Thon alert found  [View]".
-   It glows for the first GLOW_MS after it shows up. View opens the Vibe-A-Thon section of the Upcoming page. */
+   It glows for the first GLOW_MS after it shows up. View opens the Vibe-A-Thon section of the Upcoming page.
+   Under it, while the Vibe-A-Thon alert is on, a "Sponsorship inquiry" link opens the Sponsorship section of that page
+   (/upcoming#sponsorship, see site/Sponsorship.jsx). To remove the link, delete the <Link className="s-uf-sp"> below. */
 export function FoundMessage({ n }) {
   const live = useIntroDone();
   const [found, setFound] = useState(() => reduced());
@@ -76,7 +79,11 @@ export function FoundMessage({ n }) {
   const alert = isTeaserLive();   // the Vibe-A-Thon card is on: show the alert. Otherwise the plain "N upcoming events found".
   const title = alert ? `${name || 'New event'} alert found` : `${n} upcoming event${n === 1 ? '' : 's'} found${hasFresh() ? ' · new details unlocked' : ''}`;
 
+  // the Sponsorship section is part of the hackathon page, so the link only shows while that page has it
+  const sponsorLink = alert && eventType() === 'hackathon';
+
   return (
+    <>
     <div className={`s-uf ${found ? 'is-found' : 'is-scan'}${found && !glowDone ? ' is-glow' : ''}`} aria-live="polite">
       <span className="s-uf-dot" aria-hidden="true" />
       {found ? (
@@ -90,5 +97,11 @@ export function FoundMessage({ n }) {
         <span className="s-uf-t s-uf-scan" aria-hidden="true">scanning for events<i>.</i><i>.</i><i>.</i></span>
       )}
     </div>
+    {found && sponsorLink && (
+      <Link className="s-uf-sp" to={`/upcoming#${SPONSOR_ID}`}>
+        <span>Sponsorship inquiry</span> <Icon.ArrowRight size={14} />
+      </Link>
+    )}
+    </>
   );
 }

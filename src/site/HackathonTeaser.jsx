@@ -12,6 +12,7 @@ import { eventType } from './eventLive';
 import EventPoints from './EventPoints';
 import EventSnapshot from './EventSnapshot';
 import StickyNav from './StickyNav';
+import HowToParticipate from './HowToParticipate';
 import WhyParticipate from './WhyParticipate';
 import MotivationStrip from './MotivationStrip';
 import ProblemStatement from './ProblemStatement';
@@ -22,6 +23,7 @@ import EventSchedule from './EventSchedule';
 import EventFlow from './EventFlow';
 import FinaleSchedule from './FinaleSchedule';
 import WhatsAppJoin from './WhatsAppJoin';
+import Sponsorship from './Sponsorship';
 import { TeaserFailed, TeaserLoader } from './TeaserLoader';
 import './HackathonTeaser.css';
 
@@ -155,6 +157,7 @@ export default function HackathonTeaser() {
           <StickyNav />
           <MotivationStrip />
           <WhatsAppJoin />
+          <HowToParticipate />
           <ProblemStatement />
           <WhyParticipate />
           <EventJourney />
@@ -163,6 +166,7 @@ export default function HackathonTeaser() {
           <EventSchedule />
           <EventFlow />
           <FinaleSchedule />
+          <Sponsorship />
         </>
       )}
     </>
