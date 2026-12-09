@@ -18,22 +18,11 @@
   .up-cy .s-flow { display: none !important; }
 
   /* -------------------------------------------------------------------------------------
-     1b. FIRST SCREEN = HERO ONLY. On a phone the "Signal Detected / VIBE-A-THON" card takes over the
-        whole first screen. "Telemetry // Quick Specifications" and the sticky Why Join / Register
-        bar start below the fold and appear only when the visitor scrolls.
-        78px = distance from the top of the page to the card, 78px bottom padding keeps the card
-        centred between the top bar and the bottom dock. svh = real visible height on phones
-        (browser address bar included), vh is the fallback for older browsers.
-        Delete this block to get the old stacked first screen back.
+     1b. Compact mobile hero: no forced full-viewport height so Telemetry sits right below.
      ------------------------------------------------------------------------------------- */
   .up-cy-named #upcoming > .s-container > .rv:first-child {
-    min-height: calc(100vh - 78px);
-    min-height: calc(100svh - 78px);
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-bottom: 78px;
+    min-height: 0;
+    padding-bottom: 0;
   }
 
   /* -------------------------------------------------------------------------------------
