@@ -4,7 +4,7 @@ import { VIBEATHON_POPUP } from '../site/eventSwitches';
 import * as C from '../site/upcomingConfig';
 import { PS } from '../data/problemStatement';
 import './admin/AdminCenter.css';
-import { EVENT_SCHEDULE } from '../data/vibeathonData';
+import { EVENT_SCHEDULE, EVENT_SCHEDULE_HASH } from '../data/vibeathonData';
 import { istWords } from '../site/psRelease';
 import { same } from './admin/kit';
 import AdminAutomation from './admin/AdminAutomation';
@@ -436,7 +436,15 @@ export default function AdminAnalytics() {
   const [saveMsg, setSaveMsg] = useState({ type: '', text: '' });
   const [confirmReset, setConfirmReset] = useState(false);
 
-  const effective = useMemo(() => mergeSite({ ...FILE_DEFAULTS, ...overrides }), [overrides]);
+  // Ignore a saved timeline from before the current code baseline so code date updates take effect automatically.
+  const activeOverrides = useMemo(() => {
+    if (!('timeline' in overrides) || overrides.timelineBase === EVENT_SCHEDULE_HASH) return overrides;
+    const next = { ...overrides };
+    delete next.timeline;
+    delete next.timelineBase;
+    return next;
+  }, [overrides]);
+  const effective = useMemo(() => mergeSite({ ...FILE_DEFAULTS, ...activeOverrides }), [activeOverrides]);
   const view = draft || effective;
   const changedKeys = draft ? SETTING_KEYS.filter((k) => !same(draft[k], effective[k])) : [];
   const dirty = changedKeys.length > 0;
@@ -562,7 +570,11 @@ export default function AdminAnalytics() {
       if (k === 'eventDetails') v = pruneDetails(v);
       if (k === 'eventPoints') v = v.map((p) => ({ t: String(p.t || '').trim(), d: String(p.d || '').trim() })).filter((p) => p.t);
       if (k === 'eventName') { patch[k] = v === FILE_DEFAULTS.eventName ? null : v; continue; }   // an emptied name is a real choice (no name yet)
-      if (OBJECT_KEYS.includes(k)) patch[k] = same(v, FILE_DEFAULTS[k]) ? null : v;   // the same as the code file = go back to it
+      if (OBJECT_KEYS.includes(k)) {
+        const cleared = same(v, FILE_DEFAULTS[k]);
+        patch[k] = cleared ? null : v;   // the same as the code file = go back to it
+        if (k === 'timeline') patch.timelineBase = cleared ? null : EVENT_SCHEDULE_HASH;
+      }
       else patch[k] = v === '' ? null : v;                                              // an emptied date or link goes back to the code file's value
     }
     if (!Object.keys(patch).length) return;
@@ -869,7 +881,7 @@ export default function AdminAnalytics() {
                         <AdminEventContent
                           view={view}
                           edit={edit}
-                          overrides={overrides}
+                          overrides={activeOverrides}
                           changed={changedKeys}
                           fileDefaults={FILE_DEFAULTS}
                           psFollows={psFollows}

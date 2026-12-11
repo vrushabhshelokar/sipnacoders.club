@@ -442,6 +442,17 @@ export const EVENT_SCHEDULE = [
   },
 ];
 
+// Deterministic fingerprint of EVENT_SCHEDULE so a stale Redis timeline saved before a code edit doesn't hide updated dates.
+export const EVENT_SCHEDULE_HASH = (() => {
+  const s = JSON.stringify(EVENT_SCHEDULE);
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i += 1) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(36);
+})();
+
 
 /* =====================================================================
    SECTION 8 — VIBE-A-THON 18-HOUR FINALE DAY SCHEDULE
