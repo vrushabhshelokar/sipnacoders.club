@@ -4,7 +4,7 @@
 // Colours and fonts are at the top of site/Cyber.css.
 import { useId, useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { FieldValue, Actions } from './teaserCore';
+import { Actions } from './teaserCore';
 import PosterStage from './PosterStage';
 import { Actions as PopupActions, Desc, Logo, Shell } from './popupParts';
 import { useInView } from './ui';
@@ -250,22 +250,8 @@ export function CyberCard({ t }) {
             ? <HeroLogo src={logo} name={name} as={asH1 ? 'h1' : 'h2'} seen={seen} sticker={stickerLook} fallback={<CyTitle as={asH1 ? 'h1' : 'h2'} text={name} />} />
             : <CyTitle as={asH1 ? 'h1' : 'h2'} text={name} />}
           <p className="cy-lede"><span>{copy.lede}</span></p>
-          <p className="cy-desc">{copy.desc}</p>
 
-          <div className="cy-fields">
-            {t.fields.map((f) => (
-              <div key={f.k} className={`cy-f is-${f.state}`}>
-                <span className="cy-k">{f.k}</span>
-                <b className="cy-v"><FieldValue f={f} /></b>
-              </div>
-            ))}
-          </div>
-
-          <Actions t={t} />
-        </div>
-
-        <div className="cy-holo">
-          <HeroCountdown />
+          <Actions t={t} hideDecrypt />
         </div>
       </div>
     </article>

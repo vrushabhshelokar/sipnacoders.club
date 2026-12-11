@@ -248,13 +248,13 @@ export function useTeaser() {
 
 /* the buttons under every card: Get notified, Try to decrypt, Instagram.
    When you have filled in details, a hint appears and "Try to decrypt" glows until the visitor presses it. */
-export function Actions({ t, className = '' }) {
+export function Actions({ t, className = '', hideDecrypt = false }) {
   const LINKS = useLinks();
   const goTo = eventLink();                       // Upcoming event tab: a form link, or empty = the site's own Register page
   const external = /^https:\/\//.test(goTo);
   return (
     <>
-      {t.ready && (
+      {!hideDecrypt && t.ready && (
         <p className="s-hint" role="status">
           <i aria-hidden="true"><Icon.ArrowRight size={17} /></i>
           <span>
@@ -272,16 +272,18 @@ export function Actions({ t, className = '' }) {
             <Icon.ClipboardList size={16} /> Register Now
           </Link>
         )}
-        <button
-          type="button"
-          className={`s-btn s-btn-ghost s-mys-dec ${t.ready ? 'is-ready' : ''}`}
-          data-new={t.ready ? t.readyCount : undefined}
-          aria-label={t.ready ? `${t.btn}, ${t.readyCount} new ${t.readyCount === 1 ? 'detail' : 'details'} ready` : undefined}
-          onClick={t.decrypt}
-          disabled={t.phase !== 'idle'}
-        >
-          {t.ready ? <Icon.Sparkles size={16} /> : <Icon.Terminal size={16} />} {t.btn}
-        </button>
+        {!hideDecrypt && (
+          <button
+            type="button"
+            className={`s-btn s-btn-ghost s-mys-dec ${t.ready ? 'is-ready' : ''}`}
+            data-new={t.ready ? t.readyCount : undefined}
+            aria-label={t.ready ? `${t.btn}, ${t.readyCount} new ${t.readyCount === 1 ? 'detail' : 'details'} ready` : undefined}
+            onClick={t.decrypt}
+            disabled={t.phase !== 'idle'}
+          >
+            {t.ready ? <Icon.Sparkles size={16} /> : <Icon.Terminal size={16} />} {t.btn}
+          </button>
+        )}
         <a className="s-link" href={LINKS.instagram} target="_blank" rel="noopener noreferrer">
           <Icon.Instagram size={16} /> Get updates on Instagram
         </a>
