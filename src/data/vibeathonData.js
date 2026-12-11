@@ -99,8 +99,8 @@ export const buildJourney = (r2 = false) => [
   summary: 'The technical jury reviews all submissions and selects the top 75 teams.',
   points: [
     'The jury checks your project, live demo, and GitHub code',
-    'Top 75 teams announced: 17–18 Dec 2026',
-    ...(r2 ? ['Selected teams must pay the ₹500 Round 2 fee between 17–22 Dec 2026 (food and stay included)'] : []),
+    'Top 75 teams announced: 20–22 Dec 2026',
+    ...(r2 ? ['Selected teams must pay the ₹500 Round 2 fee between 20–22 Dec 2026 (food and stay included)'] : []),
   ],
 },
   {
@@ -159,8 +159,8 @@ export const buildRulebook = (r2 = false) => [
     icon: 'ClipboardList',
     intro: 'Registration details and two-phase fee structure.',
     points: [
-      'Round 1 Registration Fee: ₹200 per team (payable during initial registration, deadline: 12 December 2026).',
-      ...(r2 ? ['Teams qualifying for the Top 75 must pay an additional ₹500 during the payment window (17–22 December 2026).'] : []),
+      'Round 1 Registration Fee: ₹200 per team (payable during initial registration, deadline: 20 December 2026).',
+      ...(r2 ? ['Teams qualifying for the Top 75 must pay an additional ₹500 during the payment window (20–22 December 2026).'] : []),
       'lunch and evening meal for the entire event will be provided.',
       ...(r2 ? ['Total potential fee for a qualifying team is ₹700 across both phases (non-qualifying teams pay only ₹200).'] : []),
       'Round 2 payment instructions will be shared directly with qualified teams.',
@@ -179,7 +179,7 @@ export const buildRulebook = (r2 = false) => [
       'Include at least one functional AI feature.',
       'Deploy your project on Vercel.',
       'Submit a public GitHub repository with a Vibe Log in README.md.',
-      'Round 1 submissions close on 12 December 2026 at 11:59 PM.',
+      'Round 1 submissions close on 20 December 2026 at 11:59 PM.',
     ],
   },
   {
@@ -275,7 +275,7 @@ export const FEE_DATA = {
     ],
     // Registration Matrix, Round 2 box: the dates under the Publishing soon strip
     schedule: [
-      { label: 'Round 2 Payment Window', value: '17–22 Dec 2026' },
+      { label: 'Round 2 Payment Window', value: '20–22 Dec 2026' },
     ],
   },
 };
@@ -400,7 +400,7 @@ export const EVENT_SCHEDULE = [
     phase: 'SELECTION',
     milestone: 'Top 75 Finalists Announced',
     time: 'Official Channels',
-    date: '17–18 Dec 2026',
+    date: '20–22 Dec 2026',
     desc: 'Shortlisted teams notified via email and announced on official Sipna Coders Club channels.',
     accent: '#fbbc05',
     accentRgb: '251, 188, 5',
@@ -411,7 +411,7 @@ export const EVENT_SCHEDULE = [
     phase: 'ROUND 2',
     milestone: 'Round 2 Payment Window',
     time: 'Finalist Portal',
-    date: '17–22 Dec 2026',
+    date: '20-22 Dec 2026',
     desc: 'Details will be share soon',
     // desc: 'Top 75 qualifying teams pay the ₹500 Round 2 fee (covering food and stay for the 18-hour event).',
     accent: '#7cf2d4',
