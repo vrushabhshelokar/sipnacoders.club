@@ -18,6 +18,8 @@ function buildActions(banner) {
     { group: 'Problem statements', id: 'ps-hide', label: 'Hide the Problem Statement section', patch: { psShow: false } },
     { group: 'Problem statements', id: 'ps-open', label: 'Open the problem statement buttons (Category and Download)', patch: { psUnlockNow: true } },
     { group: 'Problem statements', id: 'ps-sched', label: 'Lock the problem statement buttons', patch: { psUnlockNow: false } },
+    { group: 'Alert strip', id: 'as-show', label: 'Show the alert strip on the Vibe-A-Thon page', patch: { psAlertShow: true } },
+    { group: 'Alert strip', id: 'as-hide', label: 'Hide the alert strip', patch: { psAlertShow: false } },
     { group: 'Announcement banner', id: 'bn-show', label: 'Show the banner (with the words saved now)', patch: { banner: { ...banner, on: true } }, needs: banner.text ? '' : 'Write the banner words first (Site content tab) and save them.' },
     { group: 'Announcement banner', id: 'bn-hide', label: 'Hide the banner', patch: { banner: { ...banner, on: false } } },
   );

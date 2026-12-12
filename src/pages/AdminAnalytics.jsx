@@ -61,6 +61,7 @@ const FILE_DEFAULTS = {
   // Vibe-A-Thon: problem statements
   psShow: true,
   psUnlockNow: !!PS.unlockNow,
+  psAlertShow: true,
   psReleaseAt: PS_STAMP,
   psPdf: PS.pdf || '',
   psCount: Number(PS.count) || 10,
@@ -120,8 +121,9 @@ const SECTIONS = [
       },
       {
         title: 'Alert strip (amber strip at the top of the Vibe-A-Thon page)',
-        hint: 'To change the date, edit it in point 1 and press Save changes. Point 1 empty = the usual words. Point 2 is optional: it is shown right after point 1 on the same moving line (empty = only point 1). The strip goes away once the problem statement buttons are switched on.',
+        hint: 'To change the words, edit point 1 (and point 2) and press Save changes: the strip on the site changes at once. The strip stays on until you switch it to Hidden below, even when the problem statement buttons are open. Point 2 is optional: it is shown right after point 1 on the same moving line (empty = only point 1). Point 1 empty = the usual words before the problem statement buttons open, and no strip after they open.',
         items: [
+          { key: 'psAlertShow', label: 'Alert strip', on: 'Shown', off: 'Hidden', hint: 'Shown: the amber moving strip with the police light, just under the menu bar of the Vibe-A-Thon page. Hidden: it disappears. It does not depend on the problem statement buttons. Press Save changes.' },
           { key: 'psAlertText', type: 'line', max: 120, label: 'Point 1', placeholder: 'Problem Statement will be published soon', wide: true, hint: 'At most 120 letters.' },
           { key: 'psAlertText2', type: 'line', max: 120, label: 'Point 2 (new)', placeholder: 'Optional. Shown right after point 1.', wide: true, hint: 'At most 120 letters. Shown right after point 1, on the same moving line. Empty = only point 1.' },
         ],
