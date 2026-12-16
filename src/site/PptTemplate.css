@@ -299,6 +299,7 @@
   /* buttons: big, full width, at the bottom where the thumb is */
   .cy-ppt-actions { margin-top: 0; flex-direction: column; gap: 10px; }
   .cy-ppt-btn { width: 100%; min-height: 52px; font-size: 15px; }
+  .cy-ppt-btn-ghost { display: none; }   /* no Preview PDF on a phone: only the Download button */
 }
 @media (max-width: 380px) {
   .cy-ppt-info, .cy-ppt-act-row { padding: 0 14px; }
