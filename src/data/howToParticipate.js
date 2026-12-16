@@ -38,7 +38,7 @@ export const HP_TURNS = [
 const STEPS = [
   { phase: 'r1', fig: `Pay\u00A0${FEE}`, text: 'Register', line: 'Fill the form, pay the team fee, and get the Round 1 submission link.' },
   { phase: 'r1', fig: '1 PS', text: 'Your PS', line: 'Pick 1 of 10 problem statements or submit your own Open Innovation PS.' },
-  { phase: 'r1', fig: 'No PPT', text: 'Deploy & submit', line: 'Build a working frontend with 1 AI feature and submit your PS + Vercel & GitHub links.' },
+  { phase: 'r1', fig: 'PPT', text: 'Submit PPT', line: 'Submit your project PPT (Vercel & GitHub links are optional).' },
   { phase: 'sl', fig: '75', text: 'Shortlist', line: 'The jury selects the Top 75 teams for Round 2.' },
   { phase: 'r2', fig: '12 hr', text: 'Online', line: 'Expand into a full-stack app during the 12-hour online sprint (24 Dec).' },
   { phase: 'r2', fig: '6 hr', text: 'Offline', line: 'Report at 9 AM on 26 Dec at Sipna COET, Amravati for the 6-hour finale.' },

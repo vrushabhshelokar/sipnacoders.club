@@ -64,23 +64,23 @@ export const SHOW_FLOW = true;
 export const FLOW = {
   eyebrow: 'How it works',
   title: 'The Two-Round Event Flow',
-  sub: 'Stop making pitch decks. Start deploying.',
+  sub: 'Pitch your solution in Round 1. Build and ship live in Round 2.',
   r1: {
     tag: 'Round 1', where: 'Online',
     name: 'The Online Vibe-Coding Qualifier',
-    intro: 'No PPT qualifier. Build one real module with AI tools, deploy it live and send it in.',
+    intro: 'Submit a project PPT for your chosen problem statement. Live Vercel & GitHub links are optional.',
     steps: [
-      { title: 'The 25% Challenge', desc: 'Pick 1 of the 10 released problem statements. Each one is the core 25% frontend module of a real-world system, your, (Own Problem Statement) ' },
-      { title: 'Vibe-code your interface', desc: 'Build it with modern AI tools.', tools: ['Cursor', 'v0.dev', 'Bolt.new', 'Claude', 'ChatGPT'] },
+      { title: 'The 25% Challenge', desc: 'Pick 1 of the 10 released problem statements or submit your own Open Innovation PS, and outline your Round 1 solution.' },
+      { title: 'Vibe-code your interface', desc: 'Optionally build a prototype using modern AI tools.', tools: ['Cursor', 'v0.dev', 'Bolt.new', 'Claude', 'ChatGPT'] },
       {
         title: 'Add an AI action trigger',
-        desc: 'Include one working AI feature: data triage, parsing, summarization or structured generation.',
+        desc: 'Include or design one functional AI feature: data triage, parsing, summarization or structured generation.',
         levels: [
           { tag: 'Level 1', note: 'Full qualification', desc: 'A realistic interactive mock: button click, loading spinner, then structured sample cards.' },
           { tag: 'Level 2', note: 'Bonus points', desc: 'A live API integration, like Google Gemini Flash or Groq.', bonus: true },
         ],
       },
-      { title: 'Deploy and ship', desc: 'Host it on Vercel. Submit your public GitHub repo with a Vibe Log written in the README.md.' },
+      { title: 'Submit your PPT', desc: 'Submit a project PPT explaining your architecture and AI workflow. Live Vercel URL & public GitHub repo (with README Vibe Log) are optional.' },
     ],
   },
   link: { top: 'Top', big: '75', label: 'teams qualify' },
@@ -88,7 +88,7 @@ export const FLOW = {
     tag: 'Round 2', where: 'Offline · 18 hours',
     name: 'The 18-Hour Offline Finale',
     venue: 'Sipna C.O.E.T., Badnera Road, Amravati',
-    intro: 'The Top 75 teams arrive with their Round 1 Vercel module and unbox the 100% full problem statement.',
+    intro: 'The Top 75 teams build out their solution and unbox the 100% full problem statement.',
     phases: [
       { from: 0, to: 2.5, title: 'Architecture Blueprint & Workspace Lock' },
       { from: 2.5, to: 7.5, title: 'Full-Stack & Database Hookup', check: 'Roving Desk Check 1' },
