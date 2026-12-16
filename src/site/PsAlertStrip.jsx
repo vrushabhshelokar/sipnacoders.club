@@ -1,7 +1,8 @@
 // Vibe-A-Thon page: a small amber ALERT strip at the very top of the page (just under the menu bar, above the big card), telling people the problem statements are coming.
 // The words come from the dashboard (Events tab -> Date and time -> Alert strip) or, when point 1 is empty, from alertText in src/data/problemStatement.js.
 // There can be a second point (dashboard: Alert strip point 2, or alertText2 in problemStatement.js). It is shown right after point 1 on the same moving line.
-// The strip goes away once the problem statement buttons are switched on in the dashboard.
+// The strip has its own switch in the dashboard (Alert strip: Shown / Hidden). It stays on when the problem statement buttons are opened.
+// Only the built-in words ("Problem Statements Soon") stop once the buttons are open: after that the strip needs words written in the dashboard.
 // It is mounted in src/pages/Upcoming.jsx and only shows on the Vibe-A-Thon (hackathon) page.
 // To remove the strip, delete <PsAlertStrip /> in src/pages/Upcoming.jsx.
 //
@@ -31,16 +32,23 @@ const WarnIcon = () => (
 );
 
 export default function PsAlertStrip() {
-  const show = useSwitch('psShow', true);
+  const show = useSwitch('psAlertShow', true);   // dashboard: Alert strip -> Shown / Hidden (its own switch, not the problem statement ones)
   const unlockNow = useSwitch('psUnlockNow', PS.unlockNow);
-  const alertOwn = String(useSwitch('psAlertText', PS.alertText || '') || '').trim();   // point 1: words from the dashboard (or alertText in problemStatement.js)
-  const alertOwn2 = String(useSwitch('psAlertText2', PS.alertText2 || '') || '').trim();   // point 2 (optional): shown right after point 1
+  const ownText = String(useSwitch('psAlertText', '') || '').trim();      // point 1 written in the dashboard
+  const ownText2 = String(useSwitch('psAlertText2', '') || '').trim();    // point 2 written in the dashboard (optional)
   const rel = psRelease();   // only used for the date words of the default strip text, it does not decide anything
 
-  // same rule as the Problem Statement section: published = the switch is ON (no schedule)
+  // published = the problem statement buttons are open. The strip stays; only the built-in words (the ones from the code file) stop then.
   const published = !!unlockNow;
-  // only on the Vibe-A-Thon page: the big card is on and the event is a hackathon
-  const hidden = !isTeaserLive() || eventType() !== 'hackathon' || !show || published;
+  // '21 Nov 2026, 8:00 PM IST' -> '21 Nov, 8:00 PM IST'
+  const when = String(rel.label || '').replace(/\s\d{4}(?=,)/, '').trim();
+  const builtIn = String(PS.alertText || '').trim() || (when ? `Problem Statement tentative publish on ${when}` : 'Problem Statement will be published soon');
+  const text = ownText || (published ? '' : builtIn);                                  // point 1
+  const text2 = ownText2 || (published ? '' : String(PS.alertText2 || '').trim());     // point 2, shown right after point 1
+  const points = [text, text2].filter(Boolean);
+
+  // only on the Vibe-A-Thon page: the big card is on and the event is a hackathon; and only with the switch on and words to show
+  const hidden = !isTeaserLive() || eventType() !== 'hackathon' || !show || !points.length;
 
   // glow for GLOW_MS the first time the strip is on screen (after the opening animation)
   const live = useIntroDone();
@@ -59,12 +67,6 @@ export default function PsAlertStrip() {
   }, [active]);
 
   if (hidden) return null;
-
-  // '21 Nov 2026, 8:00 PM IST' -> '21 Nov, 8:00 PM IST'
-  const when = String(rel.label || '').replace(/\s\d{4}(?=,)/, '').trim();
-  const text = alertOwn || (when ? `Problem Statement tentative publish on ${when}` : 'Problem Statement will be published soon');
-
-  const points = [text, alertOwn2].filter(Boolean);   // point 1, then point 2 when it is written
 
   const row = (hidden) => (
     <ul className="pa-row" aria-hidden={hidden || undefined}>
