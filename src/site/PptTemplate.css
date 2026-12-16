@@ -1,0 +1,252 @@
+/* =====================================================================
+   VIBE-A-THON: IDEA PPT TEMPLATE (site/PptTemplate.jsx)
+   Sits under "Problem Statement Release". Same dark card + cut corners + mint accent as that section.
+   Left: words + two buttons. Right: a stack of the template slides that leans towards the pointer, with a scanning line.
+   Phone: one column, the stack comes first and the tabs scroll sideways.
+   ===================================================================== */
+
+.cy-ppt {
+  margin-top: 84px;
+  position: relative;
+  scroll-margin-top: calc(var(--nav, 70px) + 60px);
+}
+
+.cy-ppt-card {
+  --pp: #7cf2d4;
+  --pp-rgb: 124, 242, 212;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: 30px 52px;
+  padding: 38px 40px;
+  background:
+    linear-gradient(rgba(var(--pp-rgb), 0.05) 1px, transparent 1px) 0 0 / 34px 34px,
+    linear-gradient(90deg, rgba(var(--pp-rgb), 0.05) 1px, transparent 1px) 0 0 / 34px 34px,
+    radial-gradient(560px 300px at 100% 0%, rgba(76, 141, 255, 0.2), transparent 70%),
+    radial-gradient(480px 260px at 0% 100%, rgba(var(--pp-rgb), 0.13), transparent 70%),
+    linear-gradient(168deg, rgba(14, 22, 34, 0.82), rgba(7, 10, 18, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(var(--pp-rgb), 0.2), 0 24px 48px -20px rgba(0, 0, 0, 0.6);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+.cy-ppt-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 56px;
+  height: 3px;
+  background: var(--pp);
+  transform: skewX(-24deg);
+}
+
+.cy-ppt-info { min-width: 0; position: relative; z-index: 2; }
+
+.cy-ppt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px 7px 10px;
+  font: 600 12px/1 var(--cy-hud, 'Chakra Petch', sans-serif);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cy-mint, #7cf2d4);
+  background: rgba(124, 242, 212, 0.09);
+  border: 1px solid rgba(124, 242, 212, 0.4);
+}
+.cy-ppt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px 1px currentColor;
+  animation: cy-ppt-pulse 1.8s ease-in-out infinite;
+}
+@keyframes cy-ppt-pulse { 50% { opacity: 0.35; } }
+
+.cy-ppt-title {
+  margin: 18px 0 0;
+  font: 400 clamp(34px, 4.6vw, 58px)/0.98 var(--cy-disp, 'Anton', sans-serif);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--cy-ash, #e5e7eb);
+}
+.cy-ppt-note {
+  margin: 16px 0 0;
+  max-width: 470px;
+  font: 500 15px/1.6 var(--cy-hud, 'Chakra Petch', sans-serif);
+  color: #b4bccb;
+}
+.cy-ppt-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cy-ppt-meta li {
+  padding: 6px 11px;
+  font: 600 12px/1 var(--cy-hud, 'Chakra Petch', sans-serif);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c9d1de;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cy-ppt-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.cy-ppt-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  font: 700 14px/1 var(--cy-hud, 'Chakra Petch', sans-serif);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.cy-ppt-btn svg { flex: none; }
+.cy-ppt-btn-main { background: var(--cy-mint, #7cf2d4); color: #04121a; box-shadow: 0 0 0 0 rgba(124, 242, 212, 0.5); animation: cy-ppt-ring 2.6s ease-out infinite; }
+.cy-ppt-btn-main:hover { background: #a4f7e2; transform: translateY(-2px); }
+.cy-ppt-btn-ghost { background: rgba(255, 255, 255, 0.07); color: var(--cy-ash, #e5e7eb); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24); }
+.cy-ppt-btn-ghost:hover { background: rgba(255, 255, 255, 0.13); transform: translateY(-2px); }
+.cy-ppt-btn:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+@keyframes cy-ppt-ring { 0% { box-shadow: 0 0 0 0 rgba(124, 242, 212, 0.45); } 70%, 100% { box-shadow: 0 0 0 16px rgba(124, 242, 212, 0); } }
+.cy-ppt-btn-main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: cy-ppt-shine 3.6s ease-in-out infinite;
+}
+@keyframes cy-ppt-shine { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+
+/* the viewer */
+.cy-ppt-view { position: relative; z-index: 1; min-width: 0; }
+.cy-ppt-stage {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%;
+  position: relative;
+  aspect-ratio: 16 / 10.6;
+  perspective: 1300px;
+  touch-action: pan-y;
+}
+.cy-ppt-stack {
+  position: absolute;
+  inset: 4% 8% 10% 3%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s ease-out;
+}
+.cy-ppt-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #0b1220;
+  box-shadow: 0 0 0 1px rgba(124, 242, 212, 0.35), 0 26px 40px -16px rgba(0, 0, 0, 0.75);
+  transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease, filter 0.6s ease;
+  will-change: transform, opacity;
+}
+.cy-ppt-slide img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+.cy-ppt-slide[data-pos="0"]    { transform: translate3d(0, 0, 0); opacity: 1; z-index: 4; }
+.cy-ppt-slide[data-pos="1"]    { transform: translate3d(7%, -4%, -70px) scale(0.96); opacity: 0.85; z-index: 3; filter: brightness(0.7) saturate(0.8); }
+.cy-ppt-slide[data-pos="2"]    { transform: translate3d(14%, -8%, -140px) scale(0.92); opacity: 0.55; z-index: 2; filter: brightness(0.5) saturate(0.7); }
+.cy-ppt-slide[data-pos="out"]  { transform: translate3d(-26%, 6%, 60px) rotateZ(-4deg) scale(1.02); opacity: 0; z-index: 5; pointer-events: none; }
+.cy-ppt-slide[data-pos="hide"] { transform: translate3d(18%, -10%, -200px) scale(0.88); opacity: 0; z-index: 1; pointer-events: none; }
+
+/* glare that follows the pointer + the scanning line */
+.cy-ppt-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(260px 200px at var(--gx) var(--gy), rgba(255, 255, 255, 0.28), transparent 70%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.cy-ppt-slide[data-pos="0"] .cy-ppt-sheen { opacity: 1; }
+.cy-ppt-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #7cf2d4 20%, #ffffff 50%, #7cf2d4 80%, transparent);
+  box-shadow: 0 0 18px 4px rgba(124, 242, 212, 0.75), 0 -26px 40px 6px rgba(124, 242, 212, 0.18);
+  animation: cy-ppt-scan 3.2s linear infinite;
+}
+@keyframes cy-ppt-scan { 0% { transform: translateY(-6px); opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { transform: translateY(calc(var(--h, 330px) + 10px)); opacity: 0; } }
+.cy-ppt-stack { --h: 100%; }
+.cy-ppt-scan { animation-name: cy-ppt-scan-pct; }
+@keyframes cy-ppt-scan-pct { 0% { top: 0; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+/* blueprint corner brackets round the stage */
+.cy-ppt-br { position: absolute; width: 22px; height: 22px; border: 0 solid var(--pp); pointer-events: none; opacity: 0.9; }
+.cy-ppt-br.tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.cy-ppt-br.tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.cy-ppt-br.bl { bottom: 4%; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.cy-ppt-br.brr { bottom: 4%; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+.cy-ppt-tag {
+  position: absolute;
+  left: 3%;
+  bottom: 0;
+  font: 600 12px/1 var(--cy-hud, 'Chakra Petch', sans-serif);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #b4bccb;
+  white-space: nowrap;
+}
+.cy-ppt-tag b { color: var(--pp); font-weight: 700; }
+
+.cy-ppt-tabs { display: flex; gap: 6px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.cy-ppt-tabs::-webkit-scrollbar { display: none; }
+.cy-ppt-tab {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 12px;
+  font: 600 12px/1 var(--cy-hud, 'Chakra Petch', sans-serif);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9aa4b6;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.cy-ppt-tab span { color: var(--pp); opacity: 0.8; }
+.cy-ppt-tab:hover { color: #fff; border-color: rgba(124, 242, 212, 0.5); }
+.cy-ppt-tab.is-on { color: #04121a; background: var(--cy-mint, #7cf2d4); border-color: var(--cy-mint, #7cf2d4); }
+.cy-ppt-tab.is-on span { color: #04121a; opacity: 1; }
+.cy-ppt-tab:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media (max-width: 860px) {
+  .cy-ppt { margin-top: 64px; }
+  .cy-ppt-card { grid-template-columns: minmax(0, 1fr); padding: 26px 20px 24px; gap: 26px; }
+  .cy-ppt-view { order: -1; }
+  .cy-ppt-stack { inset: 3% 9% 11% 2%; }
+  .cy-ppt-title br { display: none; }
+  .cy-ppt-btn { flex: 1 1 100%; }
+  .cy-ppt-tag { font-size: 11px; letter-spacing: 0.08em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cy-ppt-dot, .cy-ppt-btn-main, .cy-ppt-btn-main::after, .cy-ppt-scan { animation: none; }
+  .cy-ppt-slide, .cy-ppt-stack { transition: none; }
+}

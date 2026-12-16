@@ -16,6 +16,7 @@ import HowToParticipate from './HowToParticipate';
 import WhyParticipate from './WhyParticipate';
 import MotivationStrip from './MotivationStrip';
 import ProblemStatement from './ProblemStatement';
+import PptTemplate from './PptTemplate';
 import EventJourney from './EventJourney';
 import RuleBook from './RuleBook';
 import PrizePool from './PrizePool';
@@ -23,7 +24,6 @@ import EventSchedule from './EventSchedule';
 import EventFlow from './EventFlow';
 import FinaleSchedule from './FinaleSchedule';
 import WhatsAppJoin from './WhatsAppJoin';
-import Sponsorship from './Sponsorship';
 import { TeaserFailed, TeaserLoader } from './TeaserLoader';
 import './HackathonTeaser.css';
 
@@ -159,14 +159,14 @@ export default function HackathonTeaser() {
           <WhatsAppJoin />
           <HowToParticipate />
           <ProblemStatement />
-          {/* <WhyParticipate /> */}
-          {/* <EventJourney /> */}
+          <PptTemplate />
+          <WhyParticipate />
+          <EventJourney />
           <RuleBook />
           <PrizePool />
           <EventSchedule />
           <EventFlow />
           <FinaleSchedule />
-          <Sponsorship />
         </>
       )}
     </>
