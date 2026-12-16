@@ -18,6 +18,9 @@
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+  grid-template-areas: 'info view' 'act view';
+  grid-template-rows: auto auto;
+  align-content: center;
   align-items: center;
   gap: 30px 52px;
   padding: 38px 40px;
@@ -42,7 +45,9 @@
   transform: skewX(-24deg);
 }
 
-.cy-ppt-info { min-width: 0; position: relative; z-index: 2; }
+.cy-ppt-info { grid-area: info; min-width: 0; position: relative; z-index: 2; align-self: end; }
+.cy-ppt-act-row { grid-area: act; position: relative; z-index: 2; align-self: start; }
+.cy-ppt-dots { display: none; }
 
 .cy-ppt-chip {
   display: inline-flex;
@@ -134,7 +139,7 @@
 @keyframes cy-ppt-shine { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
 
 /* the viewer */
-.cy-ppt-view { position: relative; z-index: 1; min-width: 0; }
+.cy-ppt-view { grid-area: view; position: relative; z-index: 1; min-width: 0; }
 .cy-ppt-stage {
   --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%;
   position: relative;
@@ -239,12 +244,65 @@
 
 @media (max-width: 860px) {
   .cy-ppt { margin-top: 64px; }
-  .cy-ppt-card { grid-template-columns: minmax(0, 1fr); padding: 26px 20px 24px; gap: 26px; }
-  .cy-ppt-view { order: -1; }
-  .cy-ppt-stack { inset: 3% 9% 11% 2%; }
+  .cy-ppt-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'info' 'view' 'act';
+    padding: 24px 0 22px;
+    gap: 20px;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+  .cy-ppt-info, .cy-ppt-act-row { padding: 0 18px; align-self: auto; }
+  .cy-ppt-title { font-size: clamp(34px, 11vw, 46px); margin-top: 14px; }
   .cy-ppt-title br { display: none; }
-  .cy-ppt-btn { flex: 1 1 100%; }
-  .cy-ppt-tag { font-size: 11px; letter-spacing: 0.08em; }
+  .cy-ppt-note { font-size: 14px; margin-top: 12px; }
+  .cy-ppt-meta { margin-top: 16px; }
+
+  /* the slides become a swipe row: one big slide in the middle, the next one peeking in from the right */
+  .cy-ppt-stage { aspect-ratio: auto; perspective: none; touch-action: auto; }
+  .cy-ppt-stage .cy-ppt-stack {
+    position: relative;
+    inset: auto;
+    display: flex;
+    gap: 12px;
+    padding: 6px calc(8% + 2px) 10px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    transform: none;
+    transform-style: flat;
+  }
+  .cy-ppt-stage .cy-ppt-stack::-webkit-scrollbar { display: none; }
+  .cy-ppt-stage .cy-ppt-stack .cy-ppt-slide[data-pos] {
+    position: relative;
+    inset: auto;
+    flex: 0 0 84%;
+    aspect-ratio: 16 / 9;
+    scroll-snap-align: center;
+    transform: none;
+    opacity: 0.55;
+    filter: none;
+    z-index: auto;
+    pointer-events: auto;
+    border-radius: 8px;
+    transition: opacity 0.3s ease, box-shadow 0.3s ease;
+  }
+  .cy-ppt-stage .cy-ppt-stack .cy-ppt-slide[data-pos="0"] { opacity: 1; box-shadow: 0 0 0 1px rgba(124, 242, 212, 0.6), 0 18px 30px -14px rgba(0, 0, 0, 0.8), 0 0 26px -6px rgba(124, 242, 212, 0.35); }
+  .cy-ppt-br { display: none; }
+  .cy-ppt-tag { position: static; display: block; margin: 8px 18px 0; text-align: center; white-space: normal; font-size: 11px; letter-spacing: 0.1em; }
+  .cy-ppt-dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+  .cy-ppt-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); transition: width 0.25s ease, background-color 0.25s ease; }
+  .cy-ppt-dots i.is-on { width: 22px; border-radius: 4px; background: var(--cy-mint, #7cf2d4); }
+  .cy-ppt-tabs { display: none; }
+
+  /* buttons: big, full width, at the bottom where the thumb is */
+  .cy-ppt-actions { margin-top: 0; flex-direction: column; gap: 10px; }
+  .cy-ppt-btn { width: 100%; min-height: 52px; font-size: 15px; }
+}
+@media (max-width: 380px) {
+  .cy-ppt-info, .cy-ppt-act-row { padding: 0 14px; }
+  .cy-ppt-stage .cy-ppt-stack .cy-ppt-slide[data-pos] { flex-basis: 88%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cy-ppt-dot, .cy-ppt-btn-main, .cy-ppt-btn-main::after, .cy-ppt-scan { animation: none; }

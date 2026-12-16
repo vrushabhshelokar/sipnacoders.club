@@ -37,6 +37,8 @@ export default function PptTemplate() {
   const [seen, setSeen] = useState(false);      // is the section on screen (autoplay only runs while it is)
   const root = useRef(null);
   const stage = useRef(null);
+  const track = useRef(null);
+  const phone = useRef(false);
 
   useEffect(() => {
     const el = root.current;
@@ -46,16 +48,48 @@ export default function PptTemplate() {
     return () => io.disconnect();
   }, []);
 
+  // phone: the slides are a swipe row instead of the 3D stack (see the CSS), so no autoplay there
   useEffect(() => {
-    if (!seen || paused || calm()) return undefined;
+    const mq = window.matchMedia ? window.matchMedia('(max-width: 860px)') : null;
+    const set = () => { phone.current = !!(mq && mq.matches); };
+    set();
+    if (mq && mq.addEventListener) mq.addEventListener('change', set);
+    return () => { if (mq && mq.removeEventListener) mq.removeEventListener('change', set); };
+  }, []);
+
+  useEffect(() => {
+    if (!seen || paused || calm() || phone.current) return undefined;
     const t = setInterval(() => setIdx((i) => (i + 1) % N), 3200);
     return () => clearInterval(t);
   }, [seen, paused]);
 
+  // phone: swiping the row changes the slide number / dots
+  const raf = useRef(0);
+  const onScroll = () => {
+    if (!phone.current) return;
+    cancelAnimationFrame(raf.current);
+    raf.current = requestAnimationFrame(() => {
+      const t = track.current;
+      if (!t || !t.children[0]) return;
+      const step = t.children[1] ? t.children[1].offsetLeft - t.children[0].offsetLeft : t.clientWidth;
+      const i = Math.max(0, Math.min(N - 1, Math.round(t.scrollLeft / (step || 1))));
+      setIdx(i);
+    });
+  };
+  const go = (i) => {
+    setIdx(i);
+    setPaused(true);
+    const t = track.current;
+    if (phone.current && t && t.children[i]) {
+      const c = t.children[i];
+      t.scrollTo({ left: c.offsetLeft - (t.clientWidth - c.clientWidth) / 2, behavior: calm() ? 'auto' : 'smooth' });
+    }
+  };
+
   // the stack leans towards the pointer
   const lean = (e) => {
     const s = stage.current;
-    if (!s || calm()) return;
+    if (!s || calm() || phone.current) return;
     const r = s.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width - 0.5;
     const py = (e.clientY - r.top) / r.height - 0.5;
@@ -94,14 +128,6 @@ export default function PptTemplate() {
             <li>6 slides</li>
             <li>Round 1</li>
           </ul>
-          <div className="cy-ppt-actions">
-            <a className="cy-ppt-btn cy-ppt-btn-main" href={PPTX} download={FILE_NAME}>
-              <DownloadIcon /><span>Download PPT</span>
-            </a>
-            <a className="cy-ppt-btn cy-ppt-btn-ghost" href={PDF} target="_blank" rel="noopener noreferrer">
-              <EyeIcon /><span>Preview PDF</span>
-            </a>
-          </div>
         </div>
 
         <div className="cy-ppt-view">
@@ -112,7 +138,7 @@ export default function PptTemplate() {
             onPointerEnter={() => setPaused(true)}
             onPointerLeave={rest}
           >
-            <div className="cy-ppt-stack">
+            <div className="cy-ppt-stack" ref={track} onScroll={onScroll}>
               {SLIDES.map((s, i) => {
                 const pos = (i - idx + N) % N;
                 const state = pos === 0 ? '0' : pos === 1 ? '1' : pos === 2 ? '2' : pos === N - 1 ? 'out' : 'hide';
@@ -132,6 +158,9 @@ export default function PptTemplate() {
             </span>
           </div>
 
+          <div className="cy-ppt-dots" aria-hidden="true">
+            {SLIDES.map((s, i) => (<i key={s.tab} className={i === idx ? 'is-on' : ''} />))}
+          </div>
           <div className="cy-ppt-tabs" role="tablist" aria-label="Template slides">
             {SLIDES.map((s, i) => (
               <button
@@ -140,12 +169,23 @@ export default function PptTemplate() {
                 role="tab"
                 aria-selected={i === idx}
                 className={`cy-ppt-tab${i === idx ? ' is-on' : ''}`}
-                onClick={() => { setIdx(i); setPaused(true); }}
+                onClick={() => go(i)}
                 onMouseLeave={() => setPaused(false)}
               >
                 <span>{String(i + 1).padStart(2, '0')}</span>{s.tab}
               </button>
             ))}
+          </div>
+        </div>
+
+        <div className="cy-ppt-act-row">
+          <div className="cy-ppt-actions">
+            <a className="cy-ppt-btn cy-ppt-btn-main" href={PPTX} download={FILE_NAME}>
+              <DownloadIcon /><span>Download PPT</span>
+            </a>
+            <a className="cy-ppt-btn cy-ppt-btn-ghost" href={PDF} target="_blank" rel="noopener noreferrer">
+              <EyeIcon /><span>Preview PDF</span>
+            </a>
           </div>
         </div>
       </Reveal>
