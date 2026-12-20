@@ -33,10 +33,9 @@ const TITLES = {
 const FOOTER_LINKS = [...NAV, { to: '/upcoming', label: 'Upcoming' }];
 // The note in the footer of every page (so it covers all events: past, present and future). Change the words here.
 const FOOTER_NOTE = {
-  title: 'Event dates may change.',
-  text: 'This applies to all Sipna Coders Club events, past, present and future. The club\'s decision on any change is final and accepted by all.',
+  title: 'Please note.',
+  text: 'The list of Round 1 finalists is final, and no questions may be raised about it with the club or the jury. The jury\'s discussion and decision are also final. All dates and events are reserved by Sipna Coders Club and may change at the club\'s discretion. This applies to all Sipna Coders Club events, past, present and future.',
 };
-
 
 
 // true when the page was just opened by a link / the address bar (not a reload or the back button): it is at the top already
