@@ -159,7 +159,7 @@ export const buildRulebook = (r2 = false) => [
     icon: 'ClipboardList',
     intro: 'Registration details and two-phase fee structure.',
     points: [
-      'Round 1 Registration Fee: ₹200 per team (payable during initial registration, deadline: 20 December 2026).',
+      'Round 1 Registration Fee: ₹200 per team (payable during initial registration, deadline: 22 December 2026).',
       ...(r2 ? ['Teams qualifying for the Top 75 must pay an additional ₹500 during the payment window (20–22 December 2026).'] : []),
       'lunch and evening meal for the entire event will be provided.',
       ...(r2 ? ['Total potential fee for a qualifying team is ₹700 across both phases (non-qualifying teams pay only ₹200).'] : []),
@@ -179,7 +179,7 @@ export const buildRulebook = (r2 = false) => [
       'Include at least one functional AI feature.',
       'Submit a clear project PPT explaining your problem statement, solution architecture, and AI feature.',
       'Live Vercel deployment URL and public GitHub repository (with a Vibe Log in README.md) are optional in Round 1.',
-      'Round 1 submissions close on 20 December 2026 at 11:59 PM.',
+      'Round 1 submissions close on 22 December 2026 at 11:59 PM.',
     ],
   },
   {
@@ -389,7 +389,7 @@ export const EVENT_SCHEDULE = [
     phase: 'ROUND 1',
     milestone: 'Round 1 Registration & Submission Deadline',
     time: '11:59 PM',
-    date: '20 Dec 2026',
+    date: '22 Dec 2026',
     desc: 'Final deadline for Round 1 registration (₹200/team) and submission of your project PPT (Vercel & GitHub links optional).',
     accent: '#ff5468',
     accentRgb: '255, 84, 104',

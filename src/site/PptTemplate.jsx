@@ -15,7 +15,7 @@ const BASE = '/ppt-template/';
 const PPTX = `${BASE}VIBE-A-THON-2026-Idea-PPT-Template.pptx`;
 const PDF = `${BASE}VIBE-A-THON-2026-Idea-PPT-Template.pdf`;
 const FILE_NAME = 'VIBE-A-THON 2026 Idea PPT Template.pptx';
-const DEADLINE = '20 December';
+const DEADLINE = '22 December';
 const SLIDES = [
   { src: `${BASE}s1.webp`, tab: 'Team', title: 'Team details' },
   { src: `${BASE}s2.webp`, tab: 'Idea', title: 'Idea title and solution' },
