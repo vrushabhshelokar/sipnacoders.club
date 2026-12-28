@@ -100,6 +100,13 @@ export const upcomingEvents = [
     description: 'Official HackerRank quiz: 10 aptitude questions in 20 minutes. Free entry, open to all engineering students. Every participant gets an official HackerRank participation certificate.',
     registerLink: 'https://forms.gle/3UhzQXeT5LmmQCyy7',
     poster: hackerrankQuizPoster,
+    highlights: [                         // the 4 tiles on the Home page
+      { k: '10', l: 'Questions' },
+      { k: '20', l: 'Minutes' },
+      { k: 'Free', l: 'Entry' },
+      { k: 'Certificate', l: 'For all' },
+    ],
+    perks: ['Official HackerRank certificate', 'Open to all engineering students', '100% online'],
   },
 ];
 
