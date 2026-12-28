@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import { Icon } from '../site/Icons';
 import { Odometer, Reveal, SectionHead, useInView, useIntroDone } from '../site/ui';
 import HeroArt from '../site/HeroArt';
-import { PastBento, FeaturedEvent, useUpcoming } from '../site/events';
+import { PastBento, useUpcoming } from '../site/events';
+import { fmtFull, relative } from '../site/time';
 import { ToolStrip, Wins, Voices, Faq, Ambassadors } from '../site/Sections';
 import { CountBubble, FoundMessage, upcomingLabel, useUpcomingCount } from '../site/UpcomingFound';
 import RegOpen from '../site/RegOpen';
@@ -19,6 +20,32 @@ export default function Home() {
   return (
     <>
       <Hero />
+
+      {upcoming.length > 0 && (
+        <section id="next-up" className="s-section">
+          <div className="s-container">
+            <Reveal className="s-join">
+              <FitPoster src={upcoming[0].poster} alt={`${upcoming[0].title} poster`} ratio={0.8} />
+              <div className="s-join-body">
+                <span className="s-eyebrow">Upcoming event</span>
+                <h2 className="s-h2">{upcoming[0].title}</h2>
+                <p className="s-sub">{upcoming[0].description}</p>
+                <ul className="s-facts">
+                  <li><Icon.Calendar size={16} /><span>{upcoming[0].at ? fmtFull(upcoming[0].at) : 'Date TBA'} · {relative(upcoming[0].at)}</span></li>
+                  <li><Icon.MapPin size={16} /><span>{upcoming[0].venue || 'Venue TBA'}</span></li>
+                </ul>
+                <div className="s-actions">
+                  {upcoming[0].registerLink && (
+                    <a className="s-btn s-btn-light" href={upcoming[0].registerLink} target="_blank" rel="noopener noreferrer">
+                      Register now <Icon.ArrowUpRight size={16} />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       <Ambassadors />
 
@@ -50,15 +77,6 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
-
-      {upcoming.length > 0 && (
-        <section id="next-up" className="s-section">
-          <div className="s-container">
-            <SectionHead eyebrow="Upcoming" title="Next up at the club" sub="Free to join. Register with the form and get your certificate." />
-            <Reveal><FeaturedEvent ev={upcoming[0]} /></Reveal>
-          </div>
-        </section>
-      )}
 
       <section id="recent" className="s-section s-section-tint">
         <div className="s-container">

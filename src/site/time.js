@@ -62,7 +62,10 @@ export function relative(at, now = Date.now()) {
   if (!at) return 'date TBA';
   const ms = at.getTime() - now;
   if (ms <= 0) return 'live now';
-  const days = Math.floor(ms / 864e5);
+  // an event dated at midnight (no time fixed) is counted in calendar days, so 30 Dec is "in 2 days" on 28 Dec, not "tomorrow"
+  const IST = 19800000;
+  const allDay = (at.getTime() + IST) % 864e5 === 0;
+  const days = allDay ? Math.floor((at.getTime() + IST) / 864e5) - Math.floor((now + IST) / 864e5) : Math.floor(ms / 864e5);
   if (days >= 2) return `in ${days} days`;
   if (days === 1) return 'tomorrow';
   const hrs = Math.floor(ms / 36e5);
