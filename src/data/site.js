@@ -14,6 +14,7 @@
 
 import logo from '../assets/coders_club_logo.webp';
 import groupPhoto from '../assets/group1.webp';
+import hackerrankQuizPoster from '../assets/upcoming/hackerrank-quiz.webp';
 import membershipPoster from '../assets/posters/membership.webp';
 
 import Flutter_Flow from '../assets/events/flutter_flow.webp';
@@ -88,7 +89,19 @@ export const STATS = [
     poster: null,                         // or an imported poster image
   },
    ===================================================================== */
-export const upcomingEvents = [];
+export const upcomingEvents = [
+  {
+    id: 'hackerrank-aptitude-quiz',
+    title: 'HackerRank Aptitude Challenge',
+    category: 'Contest',
+    date: '2026-12-30T00:00',             // 30 Dec 2026 (no time fixed yet, so the card says "Time will be shared")
+    durationMins: 1439,                   // keeps the card up for the whole day
+    venue: 'Online on the HackerRank platform',
+    description: 'Official HackerRank quiz: 10 aptitude questions in 20 minutes. Free entry, open to all engineering students. Every participant gets an official HackerRank participation certificate.',
+    registerLink: 'https://forms.gle/3UhzQXeT5LmmQCyy7',
+    poster: hackerrankQuizPoster,
+  },
+];
 
 /* =====================================================================
    PAST EVENTS  (newest first is automatic - sorted by sortDate)

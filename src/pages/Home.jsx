@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Icon } from '../site/Icons';
 import { Odometer, Reveal, SectionHead, useInView, useIntroDone } from '../site/ui';
 import HeroArt from '../site/HeroArt';
-import { PastBento } from '../site/events';
+import { PastBento, FeaturedEvent, useUpcoming } from '../site/events';
 import { ToolStrip, Wins, Voices, Faq, Ambassadors } from '../site/Sections';
 import { CountBubble, FoundMessage, upcomingLabel, useUpcomingCount } from '../site/UpcomingFound';
 import RegOpen from '../site/RegOpen';
@@ -15,6 +15,7 @@ export default function Home() {
   const pics = usePictures();
   const TRACKS = useTracks();
   const JOIN_STEPS = useJoinSteps();
+  const upcoming = useUpcoming();   // events announced in data/site.js (upcomingEvents) show here on Home
   return (
     <>
       <Hero />
@@ -49,6 +50,15 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      {upcoming.length > 0 && (
+        <section id="next-up" className="s-section">
+          <div className="s-container">
+            <SectionHead eyebrow="Upcoming" title="Next up at the club" sub="Free to join. Register with the form and get your certificate." />
+            <Reveal><FeaturedEvent ev={upcoming[0]} /></Reveal>
+          </div>
+        </section>
+      )}
 
       <section id="recent" className="s-section s-section-tint">
         <div className="s-container">

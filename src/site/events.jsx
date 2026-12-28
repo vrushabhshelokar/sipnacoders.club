@@ -91,7 +91,7 @@ export function FeaturedEvent({ ev }) {
         {ev.description && <p className="s-feat-desc">{ev.description}</p>}
         <ul className="s-facts">
           <li><Icon.Calendar size={16} /><span>{ev.at ? fmtFull(ev.at) : 'Date TBA'}</span></li>
-          <li><Icon.Clock size={16} /><span>{ev.at ? fmtTime(ev.at) : 'Time TBA'}{ev.durationMins ? ` · ${durLabel(ev.durationMins)}` : ''}</span></li>
+          <li><Icon.Clock size={16} /><span>{ev.at ? (ev.date.endsWith('T00:00') ? 'Time will be shared' : fmtTime(ev.at)) : 'Time TBA'}{ev.durationMins && !ev.date.endsWith('T00:00') ? ` · ${durLabel(ev.durationMins)}` : ''}</span></li>
           <li><Icon.MapPin size={16} /><span>{ev.venue || 'Venue TBA'}</span></li>
         </ul>
         {ev.at && <Countdown at={ev.at} />}
@@ -119,7 +119,7 @@ function EventCard({ ev, i }) {
         <h4>{ev.title}</h4>
         {ev.description && <p>{ev.description}</p>}
         <div className="s-ev-meta">
-          <span><Icon.Clock size={14} />{ev.at ? fmtTime(ev.at) : 'Time TBA'}</span>
+          <span><Icon.Clock size={14} />{ev.at ? (ev.date.endsWith('T00:00') ? 'Time will be shared' : fmtTime(ev.at)) : 'Time TBA'}</span>
           <span><Icon.MapPin size={14} />{ev.venue || 'Venue TBA'}</span>
         </div>
         <div className="s-actions s-actions-sm">
