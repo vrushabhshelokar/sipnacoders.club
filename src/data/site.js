@@ -94,7 +94,7 @@ export const upcomingEvents = [
     id: 'hackerrank-aptitude-quiz',
     title: 'HackerRank Aptitude Challenge',
     category: 'Contest',
-    date: '2026-12-30T00:00',             // 30 Dec 2026 (no time fixed yet, so the card says "Time will be shared")
+    date: '2026-12-31T00:00',             // 31 Dec 2026 (no time fixed yet, so the card says "Time will be shared")
     durationMins: 1439,                   // keeps the card up for the whole day
     venue: 'Online on the HackerRank platform',
     description: 'Official HackerRank quiz: 10 aptitude questions in 20 minutes. Free entry, open to all engineering students. Every participant gets an official HackerRank participation certificate.',
